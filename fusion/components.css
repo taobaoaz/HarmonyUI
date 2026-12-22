@@ -1853,5 +1853,9 @@ dialog.cp-lightbox::backdrop { background: rgb(4 10 22 / 74%); }
   .cp-marquee__track, .cp-scan__line, .cp-fc__card.is-flip b { animation: none; }
 }
 
-/* ---------- 屏外卡片暂停循环动画（由 components.js 的 IntersectionObserver 打标） ---------- */
-.cp-offscreen, .cp-offscreen * { animation-play-state: paused !important; }
+/* ---------- 屏外卡片：暂停循环动画（含伪元素）+ 卸掉玻璃的 backdrop 滤镜 ----------
+   都发生在视口之外、肉眼不可见；滚回来 IntersectionObserver 摘掉 .cp-offscreen 自动恢复 */
+.cp-offscreen, .cp-offscreen *, .cp-offscreen *::before, .cp-offscreen *::after { animation-play-state: paused !important; }
+.cp-offscreen .glass, .cp-offscreen .glass::before, .cp-offscreen .glass::after {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}

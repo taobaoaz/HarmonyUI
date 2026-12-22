@@ -64,27 +64,32 @@
   /**
    * 生成位移贴图。
    * 返回 { url, scale, width, height, band }，scale 是 feDisplacementMap 的 scale 值。
+   * 性能：① 贴图只描述边缘法线（平滑渐变），大控件降为 0.5× 位图，像素与内存少 4 倍；
+   *       ② 同尺寸 / 同圆角 / 同边带的贴图共用一份（缓存 dataURL）；
+   *       ③ 只算四周 band 宽的一圈，中间平坦区整行跳过。
    */
-  function buildDisplacementMap(w, h, radius, band, strength) {
-    var dpr = clamp(global.devicePixelRatio || 1, 1, 2);
-    var cw = Math.max(1, Math.round(w * dpr));
-    var ch = Math.max(1, Math.round(h * dpr));
+  var mapCache = new Map();
+  var MAP_CACHE_MAX = 96;
+
+  function paintDisplacementMap(w, h, cw, ch, r, b, res) {
     var canvas = document.createElement('canvas');
     canvas.width = cw;
     canvas.height = ch;
     var ctx = canvas.getContext('2d');
-    var img = ctx.createImageData(cw, ch);
+    ctx.fillStyle = 'rgb(128,128,128)';
+    ctx.fillRect(0, 0, cw, ch);
+    var img = ctx.getImageData(0, 0, cw, ch);
     var data = img.data;
-    var r = clamp(radius, 0, Math.min(w, h) / 2);
     var hw = w / 2, hh = h / 2;
-    var b = clamp(band, 2, Math.min(w, h) / 2);
-    var bandD = b * dpr;
-    var hwD = hw * dpr, hhD = hh * dpr, rD = r * dpr;
+    var bandD = b * res;
+    var hwD = hw * res, hhD = hh * res, rD = r * res;
+    var flatY = hhD - rD - bandD;          /* |py| 小于它：整行都在平坦区，不位移 */
     var i = 0;
 
     for (var y = 0; y < ch; y++) {
       var py = y + 0.5 - hhD;
       var apy = Math.abs(py);
+      if (apy <= flatY) { i += cw * 4; continue; }
       var qy = apy - (hhD - rD);
       var sy = py < 0 ? -1 : 1;
       for (var x = 0; x < cw; x++, i += 4) {
@@ -128,9 +133,27 @@
       }
     }
     ctx.putImageData(img, 0, 0);
+    return canvas.toDataURL('image/png');
+  }
+
+  function buildDisplacementMap(w, h, radius, band, strength) {
+    var dpr = clamp(global.devicePixelRatio || 1, 1, 2);
+    var b = clamp(band, 2, Math.min(w, h) / 2);
+    var r = clamp(radius, 0, Math.min(w, h) / 2);
+    // 贴图是平滑法线场，不是像素画：长边超过 260px 的控件用 0.5× 位图，feImage 会拉回原尺寸
+    var res = dpr * (Math.max(w, h) >= 260 ? 0.5 : 1);
+    var cw = Math.max(1, Math.round(w * res));
+    var ch = Math.max(1, Math.round(h * res));
+    var key = [Math.round(w), Math.round(h), Math.round(r * 10), Math.round(b * 10), Math.round(res * 100)].join('|');
+    var hit = mapCache.get(key);
+    if (!hit) {
+      hit = { url: paintDisplacementMap(w, h, cw, ch, r, b, res) };
+      if (mapCache.size >= MAP_CACHE_MAX) mapCache.delete(mapCache.keys().next().value);
+      mapCache.set(key, hit);
+    }
     var maxDisp = b * 0.98 * strength * dpr;
     return {
-      url: canvas.toDataURL('image/png'),
+      url: hit.url,
       scale: maxDisp / 0.498,
       width: w,
       height: h,

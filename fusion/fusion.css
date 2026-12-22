@@ -101,29 +101,35 @@ body.fw {
   position: absolute; inset: 0; z-index: 0; overflow: hidden;
   background: radial-gradient(120% 82% at 82% 0%, #14316c 0%, #0b1d40 44%, #081426 100%);
 }
+/* 光斑柔边靠多层径向渐变，不再叠 filter: blur()——四个 800px 大层的模糊逐帧重算是最贵的一项；漂移照旧，按 steps 每 ~0.2s 挪一小步（柔边下肉眼无差），少触发背后玻璃的 backdrop 重算 */
 .scene__blob {
-  position: absolute; border-radius: 50%; filter: blur(34px); mix-blend-mode: screen;
+  position: absolute; border-radius: 50%; mix-blend-mode: screen;
   will-change: transform; opacity: .9;
+  animation-timing-function: steps(120, end);
 }
 .scene__blob.b1 {
   width: 300px; height: 300px; left: -70px; top: -90px;
-  background: radial-gradient(circle at 35% 35%, rgb(43 196 217 / 95%), rgb(10 89 247 / 55%) 46%, transparent 72%);
+  background: radial-gradient(circle at 35% 35%, rgb(43 196 217 / 88%) 0%, rgb(10 89 247 / 56%) 30%, rgb(10 89 247 / 24%) 52%, transparent 74%);
   animation: drift1 17s ease-in-out infinite alternate;
+  animation-timing-function: steps(120, end);
 }
 .scene__blob.b2 {
   width: 320px; height: 320px; right: -120px; top: 110px;
-  background: radial-gradient(circle at 50% 40%, rgb(109 92 255 / 88%), rgb(10 89 247 / 40%) 50%, transparent 72%);
+  background: radial-gradient(circle at 50% 40%, rgb(109 92 255 / 82%) 0%, rgb(10 89 247 / 42%) 32%, rgb(10 89 247 / 18%) 54%, transparent 74%);
   animation: drift2 22s ease-in-out infinite alternate;
+  animation-timing-function: steps(120, end);
 }
 .scene__blob.b3 {
   width: 280px; height: 280px; left: -90px; bottom: 110px;
-  background: radial-gradient(circle at 50% 50%, rgb(100 187 92 / 66%), rgb(43 196 217 / 40%) 46%, transparent 72%);
+  background: radial-gradient(circle at 50% 50%, rgb(100 187 92 / 60%) 0%, rgb(43 196 217 / 40%) 32%, rgb(43 196 217 / 16%) 54%, transparent 74%);
   animation: drift3 19s ease-in-out infinite alternate;
+  animation-timing-function: steps(120, end);
 }
 .scene__blob.b4 {
   width: 250px; height: 250px; right: -50px; bottom: -60px;
-  background: radial-gradient(circle at 50% 50%, rgb(10 89 247 / 95%), rgb(43 196 217 / 35%) 55%, transparent 76%);
+  background: radial-gradient(circle at 50% 50%, rgb(10 89 247 / 90%) 0%, rgb(43 196 217 / 38%) 34%, rgb(43 196 217 / 14%) 58%, transparent 78%);
   animation: drift4 24s ease-in-out infinite alternate;
+  animation-timing-function: steps(120, end);
 }
 @keyframes drift1 { to { transform: translate(74px, 62px) scale(1.18); } }
 @keyframes drift2 { to { transform: translate(-84px, 92px) scale(.9); } }

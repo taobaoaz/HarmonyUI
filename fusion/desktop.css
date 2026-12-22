@@ -18,11 +18,11 @@ body.dk {
   position: absolute; inset: 0; z-index: 0;
   background: radial-gradient(92% 74% at 86% -12%, #16387a 0%, #0b1d40 46%, #081426 100%);
 }
-.dk .scene__blob { filter: blur(64px); }
-.dk .scene__blob.b1 { width: 820px; height: 820px; left: -230px; top: -300px; animation: dk-a 26s ease-in-out infinite alternate; }
-.dk .scene__blob.b2 { width: 760px; height: 760px; right: -200px; top: -100px; animation: dk-b 30s ease-in-out infinite alternate; }
-.dk .scene__blob.b3 { width: 700px; height: 700px; left: 16%; bottom: -280px; animation: dk-c 24s ease-in-out infinite alternate; }
-.dk .scene__blob.b4 { width: 620px; height: 620px; right: 2%; bottom: -250px; animation: dk-d 28s ease-in-out infinite alternate; }
+/* 大尺寸光斑：渐变透明段占 26%（≈200px）本身就柔，无需 filter: blur(64px)；漂移按 steps 每 ~0.2s 挪一步，肉眼无差但省掉玻璃 backdrop 的逐帧重算 */
+.dk .scene__blob.b1 { width: 820px; height: 820px; left: -230px; top: -300px; animation: dk-a 26s ease-in-out infinite alternate; animation-timing-function: steps(140, end); }
+.dk .scene__blob.b2 { width: 760px; height: 760px; right: -200px; top: -100px; animation: dk-b 30s ease-in-out infinite alternate; animation-timing-function: steps(140, end); }
+.dk .scene__blob.b3 { width: 700px; height: 700px; left: 16%; bottom: -280px; animation: dk-c 24s ease-in-out infinite alternate; animation-timing-function: steps(140, end); }
+.dk .scene__blob.b4 { width: 620px; height: 620px; right: 2%; bottom: -250px; animation: dk-d 28s ease-in-out infinite alternate; animation-timing-function: steps(140, end); }
 @keyframes dk-a { to { transform: translate(190px, 140px) scale(1.16); } }
 @keyframes dk-b { to { transform: translate(-170px, 120px) scale(.92); } }
 @keyframes dk-c { to { transform: translate(160px, -90px) scale(1.12); } }
