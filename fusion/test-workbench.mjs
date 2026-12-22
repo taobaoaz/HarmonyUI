@@ -47,7 +47,7 @@ async function connect() {
 }
 function send(method, params = {}) { return new Promise(res => { const id = ++seq; pending.set(id, res); ws.send(JSON.stringify({ id, method, params })); }); }
 async function ev(expr) {
-  const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true });
+  const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
   if (r.result?.exceptionDetails) throw new Error('eval fail: ' + JSON.stringify(r.result.exceptionDetails));
   return r.result?.result?.value;
 }
@@ -142,6 +142,30 @@ try {
   check('首屏：今日视图 · 25:00 · 3 项任务 · 4 条记录', s.view === 'today' && s.display === '25:00' && s.taskCount === 3 && s.logCount === 4, JSON.stringify({ v: s.view, d: s.display, t: s.taskCount, l: s.logCount }));
   check('首屏统计：今日 2:40 / 4 次 / 目标 67%', s.miniTotal === '2:40' && s.miniCount === '4' && s.miniGoal === '67%' && s.miniGoalText === '4:00', JSON.stringify([s.miniTotal, s.miniCount, s.miniGoal]));
   check('待机状态：按钮「开始专注」、结束禁用、下拉可用', s.label === '开始专注' && s.pressed === 'false' && s.endDisabled === true && s.selectDisabled === false && s.chipState === 'idle,idle', JSON.stringify([s.label, s.endDisabled, s.selectDisabled]));
+
+  /* ---------- 任务下拉：原生 select 只当数据源，可见控件是按钮 + listbox（不再是系统弹层） ---------- */
+  const dd1 = await ev(`(async () => {
+    const btn = document.getElementById('tmDdBtn'), list = document.getElementById('tmDdList');
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    btn.click(); await wait(180);
+    const open = { hidden: list.hidden, exp: btn.getAttribute('aria-expanded'), focus: document.activeElement.id, sel: [...list.querySelectorAll('[role="option"]')].findIndex(o => o.getAttribute('aria-selected') === 'true'), n: list.querySelectorAll('[role="option"]').length };
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    const moved = document.activeElement.textContent.trim().slice(0, 8);
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    await wait(160);
+    const picked = { hidden: list.hidden, val: document.getElementById('tmTask').value, txt: document.getElementById('tmDdTxt').textContent, task: document.querySelector('[data-tm="task"]').textContent, focus: document.activeElement.id };
+    btn.click(); await wait(140);
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await wait(160);
+    const esc = { hidden: list.hidden, exp: btn.getAttribute('aria-expanded'), focus: document.activeElement.id };
+    /* 选回「写周报」这项，后面的用例继续用它 */
+    btn.click(); await wait(140);
+    list.querySelectorAll('[role="option"]')[1].click(); await wait(160);
+    const back = { val: document.getElementById('tmTask').value, txt: document.getElementById('tmDdTxt').textContent };
+    return { open, moved, picked, esc, back };
+  })()`);
+  check('任务下拉：点开 listbox 4 项、焦点落选中项；↓ + Enter 选定并同步隐藏 select 与计时标题', dd1.open.hidden === false && dd1.open.exp === 'true' && dd1.open.n === 4 && dd1.open.sel === 1 && dd1.open.focus === 'tmOpt1' && dd1.moved === '回复设计评审意见' && dd1.picked.hidden === true && dd1.picked.val === '2' && dd1.picked.txt === '回复设计评审意见' && dd1.picked.task === '回复设计评审意见' && dd1.picked.focus === 'tmDdBtn' && dd1.back.val === '1' && dd1.back.txt === '写周报 · 汇总本周专注数据', JSON.stringify(dd1));
+  check('任务下拉：Esc 收起并回焦按钮，点选后回填', dd1.esc.hidden === true && dd1.esc.exp === 'false' && dd1.esc.focus === 'tmDdBtn', JSON.stringify(dd1.esc));
 
   /* ---------- F2 计时：开始 → 走秒 → 暂停 → 继续 → 结束并记录 ---------- */
   await ev(`document.querySelector('[data-act="toggle"]').click(); 1`);

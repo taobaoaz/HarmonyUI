@@ -81,6 +81,8 @@
   var cmdInput = $('#cmdInput');
   var tasksEl = $('#tasks'), taskNote = $('#taskNote');
   var tmSelect = $('#tmTask');
+  var tmWrap = $('#tmWrap'), tmBtn = $('#tmDdBtn'), tmTxt = $('#tmDdTxt'), tmList = $('#tmDdList');
+  var ddOpen = false, ddIdx = 0, ddType = '', ddTypeAt = 0;
   var timerBar = $('#timerBar');
   var statusPill = $('#statusPill'), statusText = $('#statusText');
   var miniTotal = $('#miniTotal'), miniCount = $('#miniCount'), miniGoal = $('#miniGoal'), miniGoalText = $('#miniGoalText');
@@ -102,6 +104,13 @@
     tmSelect.innerHTML = html;
     if (tm.taskId !== 'free' && !findTask(tm.taskId)) tm.taskId = 'free';
     tmSelect.value = String(tm.taskId);
+    var opts = [].slice.call(tmSelect.options);
+    tmList.innerHTML = opts.map(function (o, i) {
+      return '<li class="wk-dd__opt" role="option" id="tmOpt' + i + '" data-val="' + esc(o.value) + '" aria-selected="false" tabindex="-1">' +
+        '<span>' + esc(o.textContent) + '</span>' +
+        '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.6 7.4l2.9 2.9 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li>';
+    }).join('');
+    syncDd();
   }
 
   function currentTaskTitle() {
@@ -230,6 +239,7 @@
     var locked = !!tm.startedAt;
     tmSelect.disabled = locked;
     tmSelect.value = String(tm.taskId);
+    syncDd();
     $$('[data-dur]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(+b.dataset.dur === S.duration));
       b.disabled = locked;
@@ -306,10 +316,118 @@
   $$('[data-act="toggle"]').forEach(function (b) { b.addEventListener('click', toggleTimer); });
   $$('[data-act="end"]').forEach(function (b) { b.addEventListener('click', endSession); });
   tmSelect.addEventListener('change', function () {
-    if (tm.startedAt) { tmSelect.value = String(tm.taskId); return; }
+    if (tm.startedAt) { tmSelect.value = String(tm.taskId); syncDd(); return; }
     tm.taskId = tmSelect.value === 'free' ? 'free' : +tmSelect.value;
     syncTimerUI();
   });
+
+  /* ---------- 任务下拉：可见按钮 + listbox 弹层（原生 select 只当数据源，见 CSS .wk-select-native） ---------- */
+  function ddItems() { return $$('[role="option"]', tmList); }
+  function syncDd() {
+    var val = tmSelect.value, label = '';
+    [].forEach.call(tmSelect.options, function (o) { if (o.value === val) label = o.textContent; });
+    tmBtn.disabled = !!tmSelect.disabled;
+    if (tmBtn.disabled && ddOpen) ddHide(false);
+    tmTxt.textContent = label;
+    tmTxt.title = label;
+    var on = -1;
+    ddItems().forEach(function (it, i) {
+      var sel = it.dataset.val === val;
+      it.setAttribute('aria-selected', String(sel));
+      if (sel) on = i;
+    });
+    if (!ddOpen) ddIdx = on < 0 ? 0 : on;
+    else ddMark(false);
+  }
+  function ddMark(focus) {
+    var items = ddItems(), n = items.length;
+    if (!n) return;
+    ddIdx = (ddIdx + n) % n;
+    items.forEach(function (it, i) { it.classList.toggle('is-cur', i === ddIdx); });
+    if (focus) { try { items[ddIdx].focus({ preventScroll: true }); } catch (e) {} }
+    if (items[ddIdx].scrollIntoView) items[ddIdx].scrollIntoView({ block: 'nearest' });
+  }
+  function ddShow(fromKey) {
+    if (ddOpen || tmBtn.disabled) return;
+    ddOpen = true;
+    var host = tmWrap.closest('.panel'); if (host) host.classList.add('wk-dd-host');
+    tmList.hidden = false;
+    tmBtn.setAttribute('aria-expanded', 'true');
+    tmWrap.classList.add('is-open');
+    var items = ddItems();
+    var sel = -1;
+    items.forEach(function (it, i) { if (it.getAttribute('aria-selected') === 'true') sel = i; });
+    ddIdx = fromKey === 'last' ? items.length - 1 : (sel < 0 ? 0 : sel);
+    ddType = ''; ddTypeAt = 0;
+    /* 下方余量不够且上方放得下就向上弹 */
+    var br = tmBtn.getBoundingClientRect(), need = tmList.offsetHeight + 14;
+    tmWrap.classList.toggle('is-up', br.bottom + need > window.innerHeight - 8 && br.top - need > 8);
+    ddMark(true);
+  }
+  function ddHide(refocus) {
+    if (!ddOpen) return;
+    ddOpen = false;
+    tmList.hidden = true;
+    tmBtn.setAttribute('aria-expanded', 'false');
+    tmWrap.classList.remove('is-open');
+    var host = tmWrap.closest('.panel'); if (host) host.classList.remove('wk-dd-host');
+    ddItems().forEach(function (it) { it.classList.remove('is-cur'); });
+    if (refocus) { try { tmBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function ddPick(i) {
+    var items = ddItems();
+    var it = items[i == null ? ddIdx : i];
+    if (!it) return;
+    var val = it.dataset.val;
+    ddHide(true);
+    if (tmSelect.value === val) return;
+    tmSelect.value = val;
+    tmSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  tmBtn.addEventListener('click', function () { if (ddOpen) ddHide(true); else ddShow(''); });
+  tmBtn.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter' || k === ' ') {
+      e.preventDefault();
+      if (!ddOpen) ddShow(k === 'ArrowUp' ? 'last' : '');
+      else ddMark(true);
+    } else if (k === 'Escape') { e.preventDefault(); ddHide(true); }
+  });
+  tmList.addEventListener('keydown', function (e) {
+    if (!ddOpen) return;
+    var k = e.key, items = ddItems(), n = items.length;
+    if (!n) return;
+    if (k === 'ArrowDown') { e.preventDefault(); ddIdx++; ddMark(true); }
+    else if (k === 'ArrowUp') { e.preventDefault(); ddIdx--; ddMark(true); }
+    else if (k === 'Home') { e.preventDefault(); ddIdx = 0; ddMark(true); }
+    else if (k === 'End') { e.preventDefault(); ddIdx = n - 1; ddMark(true); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); ddPick(); }
+    else if (k === 'Escape') { e.preventDefault(); ddHide(true); }
+    else if (k === 'Tab') { ddHide(false); }
+    else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      var now = Date.now();
+      ddType = (now - ddTypeAt < 700 ? ddType : '') + k.toLowerCase();
+      ddTypeAt = now;
+      var hit = -1;
+      items.forEach(function (it, i) { if (hit < 0 && it.textContent.trim().toLowerCase().indexOf(ddType) === 0) hit = i; });
+      if (hit >= 0) { ddIdx = hit; ddMark(true); }
+    }
+  });
+  tmList.addEventListener('click', function (e) {
+    var it = e.target.closest('[role="option"]');
+    if (!it) return;
+    ddIdx = ddItems().indexOf(it);
+    ddPick();
+  });
+  tmList.addEventListener('pointermove', function (e) {
+    var it = e.target.closest('[role="option"]');
+    if (!it) return;
+    var i = ddItems().indexOf(it);
+    if (i >= 0 && i !== ddIdx) { ddIdx = i; ddMark(false); }
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (ddOpen && !tmWrap.contains(e.target)) ddHide(false);
+  }, true);
 
   /* ==========================================================
      5. 任务管理：勾选 / 新增 / 搜索过滤 / 右键

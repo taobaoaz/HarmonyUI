@@ -99,10 +99,15 @@
               <span data-tm="bar"></span>
             </div>
             <div class="wk-timer-row">
-              <label class="wk-select-wrap">
-                <span class="sr-only">本次专注的任务</span>
-                <select class="wk-select" id="tmTask" aria-label="本次专注的任务"></select>
-              </label>
+              <div class="wk-select-wrap" id="tmWrap">
+                <span class="sr-only" id="tmTaskLabel">本次专注的任务</span>
+                <select class="wk-select-native" id="tmTask" tabindex="-1" aria-hidden="true"></select>
+                <button class="wk-dd__btn" id="tmDdBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tmDdList" aria-labelledby="tmTaskLabel tmDdTxt">
+                  <span id="tmDdTxt">自由专注（不关联任务）</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <ul class="wk-dd__list" id="tmDdList" role="listbox" aria-labelledby="tmTaskLabel" hidden></ul>
+              </div>
               <div class="d-actions wk-actions">
                 <button class="btn-primary" data-act="toggle" type="button" aria-pressed="false">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
