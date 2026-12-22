@@ -1,0 +1,161 @@
+/* ============================================================
+   HarmonyUI 沉浸光感层（Immersive Light）
+   四类光效：极光氛围底、玻璃折射面、指针追光、外发光 / 扫光
+   单独引本文件即可；叠加在 harmony-ui.css + harmony-pro.css 之上
+   ============================================================ */
+
+:root {
+  --hui-light-a: #6c8cff;
+  --hui-light-b: #b06cff;
+  --hui-light-c: #3fd0ff;
+  --hui-light-warm: #ff9a62;
+  --hui-glass-bg: rgba(255, 255, 255, 0.56);
+  --hui-glass-bg-strong: rgba(255, 255, 255, 0.74);
+  --hui-glass-brd: rgba(255, 255, 255, 0.68);
+  --hui-glass-blur: 20px;
+  --hui-glass-hi: rgba(255, 255, 255, 0.7);
+  --hui-glow: rgba(96, 128, 255, 0.45);
+  --hui-mx: 50%;
+  --hui-my: 50%;
+}
+[data-theme="dark"] {
+  --hui-glass-bg: rgba(30, 30, 36, 0.56);
+  --hui-glass-bg-strong: rgba(36, 36, 44, 0.74);
+  --hui-glass-brd: rgba(255, 255, 255, 0.14);
+  --hui-glass-hi: rgba(255, 255, 255, 0.14);
+  --hui-glow: rgba(104, 140, 255, 0.5);
+}
+
+/* ---------- 1. 极光氛围底 ---------- */
+.hui-aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--hui-bg); }
+.hui-aurora__blob { position: absolute; border-radius: 50%; filter: blur(64px); opacity: 0.55; animation: hui-float 16s ease-in-out infinite alternate; will-change: transform; }
+.hui-aurora__blob--1 { width: 46vw; height: 46vw; left: -10vw; top: -14vw; background: radial-gradient(circle at 35% 35%, var(--hui-light-a), transparent 68%); }
+.hui-aurora__blob--2 { width: 40vw; height: 40vw; right: -8vw; top: 8vh; background: radial-gradient(circle at 50% 40%, var(--hui-light-b), transparent 68%); animation-duration: 19s; animation-delay: -4s; }
+.hui-aurora__blob--3 { width: 44vw; height: 44vw; left: 16vw; bottom: -22vw; background: radial-gradient(circle at 50% 50%, var(--hui-light-c), transparent 66%); animation-duration: 22s; animation-delay: -9s; }
+.hui-aurora__blob--4 { width: 24vw; height: 24vw; right: 14vw; bottom: 4vh; background: radial-gradient(circle at 50% 50%, var(--hui-light-warm), transparent 68%); opacity: 0.3; animation-duration: 24s; animation-delay: -6s; }
+[data-theme="dark"] .hui-aurora__blob { opacity: 0.42; }
+@keyframes hui-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+  100% { transform: translate3d(-3vw, -2vh, 0) scale(0.96); }
+}
+
+/* ---------- 2. 玻璃折射面 ---------- */
+.hui-glass {
+  position: relative;
+  background: var(--hui-glass-bg);
+  -webkit-backdrop-filter: blur(var(--hui-glass-blur)) saturate(1.6);
+  backdrop-filter: blur(var(--hui-glass-blur)) saturate(1.6);
+  border: 1px solid var(--hui-glass-brd);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12), inset 0 1px 0 var(--hui-glass-hi);
+}
+.hui-glass--strong { background: var(--hui-glass-bg-strong); --hui-glass-blur: 30px; }
+.hui-glass--thin { --hui-glass-blur: 10px; }
+
+/* ---------- 3. 指针追光 ---------- */
+.hui-spot { position: relative; overflow: hidden; isolation: isolate; }
+.hui-spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+  background: radial-gradient(320px circle at var(--hui-mx) var(--hui-my), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.hui-spot:hover::before { opacity: 1; }
+.hui-spot > * { position: relative; z-index: 1; }
+
+/* ---------- 4. 外发光 / 扫光 ---------- */
+.hui-glow { box-shadow: 0 6px 24px -4px var(--hui-glow, rgba(96, 128, 255, 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.32); }
+.hui-glow--blue { --hui-glow: rgba(64, 128, 255, 0.55); }
+.hui-glow--purple { --hui-glow: rgba(160, 96, 255, 0.5); }
+.hui-glow--green { --hui-glow: rgba(70, 190, 120, 0.5); }
+.hui-glow--orange { --hui-glow: rgba(255, 150, 70, 0.5); }
+
+.hui-sheen { position: relative; overflow: hidden; }
+.hui-sheen::after {
+  content: ""; position: absolute; top: -40%; bottom: -40%; left: -60%; width: 42%; pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-18deg); transition: left 0.7s ease;
+}
+.hui-sheen:hover::after { left: 130%; }
+
+/* 光感按钮：品牌渐变 + 发光 */
+.hui-btn--light {
+  color: #fff;
+  background: linear-gradient(135deg, var(--hui-light-a), var(--hui-light-b) 58%, var(--hui-light-c));
+  box-shadow: 0 8px 22px -6px rgba(96, 128, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.hui-btn--light:active { filter: brightness(0.94); }
+.hui-btn--glass {
+  color: var(--hui-fg);
+  background: var(--hui-glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid var(--hui-glass-brd);
+  box-shadow: inset 0 1px 0 var(--hui-glass-hi);
+}
+
+/* ---------- 5. 全局沉浸模式：html[data-hui-light="on"] ---------- */
+[data-hui-light="on"] .hui-card,
+[data-hui-light="on"] .hui-list,
+[data-hui-light="on"] .hui-collapse,
+[data-hui-light="on"] .hui-menu,
+[data-hui-light="on"] .hui-stat,
+[data-hui-light="on"] .hui-descriptions,
+[data-hui-light="on"] .hui-table-wrap,
+[data-hui-light="on"] .hui-dialog,
+[data-hui-light="on"] .hui-drawer,
+[data-hui-light="on"] .hui-navbar {
+  background: var(--hui-glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
+  backdrop-filter: blur(18px) saturate(1.55);
+  border: 1px solid var(--hui-glass-brd);
+  box-shadow: 0 8px 30px rgba(31, 38, 135, 0.12), inset 0 1px 0 var(--hui-glass-hi);
+}
+[data-hui-light="on"] .hui-list { border-radius: var(--hui-radius-l); }
+[data-hui-light="on"] .hui-tabbar,
+[data-hui-light="on"] .hui-sheet__panel,
+[data-hui-light="on"] .hui-sheet__item {
+  background: var(--hui-glass-bg-strong);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+[data-hui-light="on"] .hui-btn--primary {
+  background: linear-gradient(135deg, var(--hui-light-a), var(--hui-light-b) 58%, var(--hui-light-c));
+  box-shadow: 0 8px 20px -6px rgba(96, 128, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+[data-hui-light="on"] .hui-progress__bar,
+[data-hui-light="on"] .hui-switch input:checked + .hui-switch__track,
+[data-hui-light="on"] .hui-pager.is-active {
+  background: linear-gradient(90deg, var(--hui-light-a), var(--hui-light-b));
+}
+[data-hui-light="on"] .hui-toast,
+[data-hui-light="on"] .hui-notify {
+  background: rgba(28, 28, 38, 0.66);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+[data-hui-light="on"] .hui-toast { color: #fff; }
+[data-hui-light="on"] .hui-notify__title { color: #fff; }
+[data-hui-light="on"] .hui-notify__desc { color: rgba(255, 255, 255, 0.72); }
+[data-hui-light="on"] .hui-notify__icon { color: #9fb6ff; }
+[data-hui-light="on"] .hui-step.is-current .hui-step__icon { box-shadow: 0 0 0 4px rgba(108, 140, 255, 0.22), 0 0 18px rgba(108, 140, 255, 0.6); }
+[data-hui-light="on"] .hui-segment__item.is-active { background: var(--hui-glass-bg-strong); box-shadow: 0 2px 10px rgba(31, 38, 135, 0.12), inset 0 1px 0 var(--hui-glass-hi); }
+[data-hui-light="on"] .hui-loading-mask { background: rgba(20, 24, 48, 0.22); }
+
+/* 光感模式下的描边渐变（优先降级：不支持 mask 的浏览器直接显示纯色边） */
+.hui-edge-glow { position: relative; }
+.hui-edge-glow::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(135deg, rgba(108, 140, 255, 0.9), rgba(176, 108, 255, 0.25) 45%, rgba(63, 208, 255, 0.8));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hui-aurora__blob { animation: none !important; }
+  .hui-sheen::after { transition: none !important; }
+}

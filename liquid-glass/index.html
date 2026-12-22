@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>液态玻璃 · 实时背景折射 · Liquid Glass Optics</title>
+<link rel="stylesheet" href="liquid-glass.css">
+</head>
+<body class="liquid-system lg-page">
+<main class="lg-wrap">
+  <header class="lg-head">
+    <p class="liquid-kicker lg-head__kicker">STYLEKIT · LIQUID GLASS V1.0.0</p>
+    <h1>液态玻璃</h1>
+    <p>通透的玻璃浮在内容之上：中心清晰、边缘轻折光，白色细高光勾勒厚度。这次不是用模糊假装，是真把背景在线条上折弯。</p>
+    <div class="lg-chips">
+      <span class="lg-chip" id="supportChip"><span class="lg-dot"></span>检测中</span>
+      <span class="lg-chip">SVG 位移滤镜</span>
+      <span class="lg-chip">feDisplacementMap</span>
+      <span class="lg-chip">克制的色散</span>
+    </div>
+  </header>
+
+  <section class="liquid-scene lg-scene" aria-label="液态玻璃场景">
+    <svg class="liquid-scene__art" viewBox="0 0 390 604" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M -12 19.5 L 0 26.0 L 12 32.5 L 24 37.6 L 36 40.6 L 48 41.3 L 60 40.3 L 72 38.5 L 84 37.2 L 96 36.9 L 108 37.7 L 120 38.9 L 132 39.4 L 144 38.1 L 156 34.7 L 168 29.2 L 180 22.7 L 192 16.4 L 204 11.7 L 216 9.2 L 228 9.2 L 240 10.9 L 252 13.2 L 264 15.1 L 276 15.9 L 288 15.6 L 300 15.0 L 312 15.0 L 324 16.7 L 336 20.4 L 348 26.0 L 360 32.5 L 372 38.4 L 384 42.7 L 396 44.4" stroke="#8FB7BE" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><path d="M -12 93.9 L 0 99.4 L 12 103.1 L 24 104.4 L 36 103.0 L 48 99.7 L 60 95.6 L 72 91.9 L 84 89.4 L 96 88.2 L 108 87.8 L 120 87.3 L 132 85.5 L 144 82.1 L 156 77.2 L 168 71.7 L 180 66.8 L 192 63.7 L 204 63.3 L 216 65.5 L 228 69.5 L 240 74.2 L 252 78.3 L 264 81.1 L 276 82.4 L 288 83.0 L 300 83.6 L 312 85.3 L 324 88.6 L 336 93.2 L 348 98.3 L 360 102.6 L 372 104.8 L 384 104.4 L 396 101.5" stroke="#C7E4E5" stroke-opacity="0.22" stroke-width="1.1" fill="none"/><path d="M -12 160.7 L 0 162.2 L 12 161.2 L 24 157.6 L 36 152.2 L 48 146.2 L 60 141.0 L 72 137.3 L 84 135.5 L 96 135.1 L 108 135.0 L 120 134.4 L 132 132.5 L 144 129.5 L 156 126.1 L 168 123.4 L 180 122.7 L 192 124.4 L 204 128.7 L 216 134.6 L 228 140.8 L 240 146.1 L 252 149.7 L 264 151.2 L 276 151.3 L 288 151.0 L 300 151.3 L 312 152.7 L 324 155.2 L 336 157.9 L 348 159.9 L 360 159.9 L 372 157.4 L 384 152.6 L 396 146.3" stroke="#8FB7BE" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><path d="M -12 214.5 L 0 211.7 L 12 206.7 L 24 200.3 L 36 193.8 L 48 188.4 L 60 185.2 L 72 184.4 L 84 185.3 L 96 187.1 L 108 188.7 L 120 189.2 L 132 188.6 L 144 187.5 L 156 187.0 L 168 188.0 L 180 191.2 L 192 196.5 L 204 202.9 L 216 209.3 L 228 214.3 L 240 216.9 L 252 217.1 L 264 215.5 L 276 213.1 L 288 211.0 L 300 210.0 L 312 210.0 L 324 210.6 L 336 210.7 L 348 209.2 L 360 205.7 L 372 200.3 L 384 193.9 L 396 187.8" stroke="#C7E4E5" stroke-opacity="0.22" stroke-width="1.1" fill="none"/><path d="M -12 259.2 L 0 254.3 L 12 248.5 L 24 242.9 L 36 239.0 L 48 237.5 L 60 238.7 L 72 241.9 L 84 246.1 L 96 250.0 L 108 252.8 L 120 254.1 L 132 254.6 L 144 255.1 L 156 256.6 L 168 259.8 L 180 264.5 L 192 269.9 L 204 274.9 L 216 278.2 L 228 278.8 L 240 276.8 L 252 272.9 L 264 268.1 L 276 263.8 L 288 260.7 L 300 259.2 L 312 258.6 L 324 258.0 L 336 256.5 L 348 253.5 L 360 249.1 L 372 244.1 L 384 239.7 L 396 237.3" stroke="#8FB7BE" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><path d="M -12 305.0 L 0 301.1 L 12 297.6 L 24 295.9 L 36 296.7 L 48 300.1 L 60 305.4 L 72 311.5 L 84 316.9 L 96 320.8 L 108 322.8 L 120 323.3 L 132 323.3 L 144 323.8 L 156 325.4 L 168 328.2 L 180 331.5 L 192 334.2 L 204 335.2 L 216 333.6 L 228 329.6 L 240 323.8 L 252 317.4 L 264 311.9 L 276 308.2 L 288 306.5 L 300 306.3 L 312 306.7 L 324 306.6 L 336 305.4 L 348 303.1 L 360 300.5 L 372 298.4 L 384 298.2 L 396 300.5" stroke="#C7E4E5" stroke-opacity="0.22" stroke-width="1.1" fill="none"/><path d="M -12 360.6 L 0 359.4 L 12 359.7 L 24 362.3 L 36 367.0 L 48 373.3 L 60 379.9 L 72 385.4 L 84 388.9 L 96 390.0 L 108 389.1 L 120 387.2 L 132 385.5 L 144 384.7 L 156 385.1 L 168 386.0 L 180 386.6 L 192 385.8 L 204 382.8 L 216 377.8 L 228 371.4 L 240 365.0 L 252 359.8 L 264 356.9 L 276 356.5 L 288 358.1 L 300 360.6 L 312 362.9 L 324 364.2 L 336 364.3 L 348 363.8 L 360 363.7 L 372 365.0 L 384 368.3 L 396 373.5" stroke="#8FB7BE" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><path d="M -12 426.7 L 0 427.9 L 12 430.8 L 24 435.5 L 36 441.2 L 48 446.7 L 60 450.9 L 72 452.6 L 84 451.6 L 96 448.5 L 108 444.2 L 120 440.1 L 132 437.1 L 144 435.5 L 156 435.0 L 168 434.5 L 180 433.2 L 192 430.2 L 204 425.8 L 216 420.4 L 228 415.4 L 240 412.0 L 252 411.1 L 264 412.9 L 276 416.7 L 288 421.6 L 300 426.1 L 312 429.4 L 324 431.2 L 336 431.8 L 348 432.3 L 360 433.7 L 372 436.4 L 384 440.7 L 396 445.6" stroke="#C7E4E5" stroke-opacity="0.22" stroke-width="1.1" fill="none"/><path d="M -12 496.0 L 0 497.7 L 12 500.8 L 24 504.6 L 36 508.0 L 48 509.9 L 60 509.3 L 72 506.2 L 84 500.9 L 96 494.8 L 108 489.2 L 120 485.1 L 132 482.9 L 144 482.2 L 156 482.3 L 168 482.0 L 180 480.6 L 192 478.1 L 204 474.9 L 216 472.1 L 228 471.0 L 240 472.3 L 252 476.2 L 264 481.9 L 276 488.3 L 288 493.9 L 300 497.9 L 312 499.9 L 324 500.2 L 336 499.7 L 348 499.6 L 360 500.5 L 372 502.6 L 384 505.1 L 396 507.2" stroke="#8FB7BE" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><path d="M -12 559.0 L 0 559.7 L 12 561.0 L 24 562.2 L 36 562.0 L 48 559.7 L 60 555.2 L 72 549.0 L 84 542.4 L 96 536.7 L 108 533.0 L 120 531.7 L 132 532.5 L 144 534.4 L 156 536.3 L 168 537.3 L 180 537.2 L 192 536.4 L 204 535.8 L 216 536.4 L 228 539.2 L 240 544.0 L 252 550.3 L 264 556.7 L 276 562.0 L 288 565.2 L 300 565.8 L 312 564.3 L 324 561.8 L 336 559.3 L 348 557.8 L 360 557.4 L 372 557.8 L 384 557.9 L 396 556.8" stroke="#C7E4E5" stroke-opacity="0.22" stroke-width="1.1" fill="none"/><path d="M -12 611.7 L 0 611.2 L 12 610.9 L 24 609.8 L 36 607.2 L 48 602.7 L 60 597.2 L 72 591.6 L 84 587.3 L 96 585.4 L 108 586.1 L 120 589.2 L 132 593.4 L 144 597.7 L 156 601.0 L 168 602.8 L 180 603.5 L 192 603.9 L 204 605.1 L 216 607.7 L 228 612.0 L 240 617.2 L 252 622.3 L 264 625.8 L 276 627.0 L 288 625.4 L 300 621.6 L 312 616.7 L 324 612.0 L 336 608.5 L 348 606.5 L 360 605.7 L 372 605.3 L 384 604.1 L 396 601.6" stroke="#8FB7BE" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><circle cx="296" cy="318" r="92" stroke="#C7E4E5" stroke-opacity="0.34" stroke-width="1.1" fill="none"/><circle cx="296" cy="318" r="74" stroke="#C7E4E5" stroke-opacity="0.26" stroke-width="1.1" fill="none"/><circle cx="296" cy="318" r="56" stroke="#C7E4E5" stroke-opacity="0.2" stroke-width="1.1" fill="none"/><circle cx="296" cy="318" r="38" stroke="#C7E4E5" stroke-opacity="0.14" stroke-width="1.1" fill="none"/></svg>
+    <div class="liquid-scene__grid" aria-hidden="true"></div>
+    <p class="liquid-scene__ghost" aria-hidden="true">GLASS<br>OPTICS</p>
+
+    <div class="liquid-glass lg-item lg-search" data-lg-band="15" role="search">
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5" stroke="#fff" stroke-width="1.5"/><path d="M11 11l4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="搜索设置、通知" aria-label="搜索设置、通知" autocomplete="off">
+    </div>
+
+    <button class="liquid-glass liquid-pressable liquid-button lg-item lg-clearbtn" type="button" data-lg-band="13">查看详情</button>
+
+    <div class="liquid-glass liquid-glass--tinted lg-item lg-menu" role="menu" aria-label="操作菜单" data-lg-band="18">
+      <div class="lg-menu__row" role="menuitemcheckbox" aria-checked="false" tabindex="0">拷贝链接</div>
+      <div class="lg-menu__row" role="menuitemcheckbox" aria-checked="true" tabindex="0">添加到收藏</div>
+    </div>
+
+    <button class="liquid-glass liquid-glass--round liquid-pressable lg-item lg-play" id="playBtn" type="button" aria-label="播放" aria-pressed="false" data-lg-band="20">
+      <svg id="playIcon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M8 5.2v15.6c0 .9 1 1.5 1.8 1L21 14.8c.8-.5.8-1.6 0-2.1L9.8 4.2C9 3.7 8 4.3 8 5.2Z" fill="#fff"/></svg>
+    </button>
+
+    <p class="lg-scene__caption" id="sceneCaption">播放控件 · 圆角曲面边带 20px</p>
+
+    <div class="liquid-glass lg-item lg-dock" id="dock" role="tablist" aria-label="主导航" data-lg-band="20" data-lg-strength="1">
+      <span class="lg-dock__pill" aria-hidden="true"></span>
+      <button class="liquid-button liquid-pressable" type="button" role="tab" aria-selected="true" aria-current="page">总览</button>
+      <button class="liquid-button liquid-pressable" type="button" role="tab" aria-selected="false" tabindex="-1">搜索</button>
+      <button class="liquid-button liquid-pressable" type="button" role="tab" aria-selected="false" tabindex="-1">控制</button>
+      <button class="liquid-button liquid-pressable" type="button" role="tab" aria-selected="false" tabindex="-1">设置</button>
+    </div>
+  </section>
+
+  <section class="lg-panel" aria-label="折射参数">
+    <div class="lg-panel__row">
+      <span class="lg-panel__label">渲染方式</span>
+      <div class="lg-seg" role="group" aria-label="渲染方式">
+        <button type="button" id="modeSvg" aria-pressed="true">真实折射</button>
+        <button type="button" id="modeBlur" aria-pressed="false">磨砂降级</button>
+      </div>
+    </div>
+    <div class="lg-panel__row">
+      <label for="rStrength">折射强度</label>
+      <input class="lg-range" id="rStrength" type="range" min="0" max="1.4" step="0.02" value="0.92">
+      <output class="lg-val" id="vStrength" for="rStrength">0.92</output>
+    </div>
+    <div class="lg-panel__row">
+      <label for="rDispersion">边缘色散</label>
+      <input class="lg-range" id="rDispersion" type="range" min="0" max="0.16" step="0.01" value="0.06">
+      <output class="lg-val" id="vDispersion" for="rDispersion">0.06</output>
+    </div>
+    <div class="lg-panel__row">
+      <label for="rBand">曲面边带</label>
+      <input class="lg-range" id="rBand" type="range" min="6" max="28" step="1" value="20">
+      <output class="lg-val" id="vBand" for="rBand">20</output>
+    </div>
+    <div class="lg-panel__row">
+      <label for="rBlur">中心柔化</label>
+      <input class="lg-range" id="rBlur" type="range" min="0" max="4" step="0.1" value="0.6">
+      <output class="lg-val" id="vBlur" for="rBlur">0.6</output>
+    </div>
+    <p class="lg-hint" id="opticsHint">正在生成位移贴图…</p>
+  </section>
+
+  <section class="lg-card" aria-label="设计原则">
+    <p class="lg-card__label">SOLID READING CARD · 实色阅读卡</p>
+    <h2>玻璃属于操作层</h2>
+    <p>正文、表格与长列表放在实色表面，清晰易读；浮动导航、搜索和控制面板才用玻璃层。中心保持平坦，折射只集中在 8–24px 的曲面边带。</p>
+    <ol>
+      <li><b>圆角矩形 SDF</b>　每条直边与圆角给出向外的法线，离边界越近偏折越强，按 u<sup>2.2</sup> 衰减，中心为 0。</li>
+      <li><b>位移贴图</b>　逐像素写进 Canvas：R 通道存 X 位移，G 通道存 Y 位移，中灰表示不偏。</li>
+      <li><b>feDisplacementMap</b>　贴图经 feImage 喂给滤镜，再以 <code>backdrop-filter: url(#…)</code> 套到玻璃元素上，Chromium 内核实时折射。</li>
+      <li><b>克制的色散</b>　R / G / B 三通道用 0.94 : 1 : 1.06 的位移比例分别折射再合成，只在边缘出现极细的冷色与暖边。</li>
+      <li><b>明确降级</b>　Safari / Firefox 或关闭折射时回到同位置的磨砂模糊，表面与高光不变。</li>
+    </ol>
+    <div class="lg-card__foot"><span>Paper · #F3F2ED</span><span>Deep Sea · #25414A</span></div>
+  </section>
+
+  <p class="lg-foot">拖动底栏可带着选中片横向滑动，松手 420ms 回弹；方向键与 Home / End 也能切换。按钮按下 0.96，110ms 压缩。所有参数实时重算位移贴图。</p>
+</main>
+
+<script src="liquid-glass-optics.js"></script>
+<script>
+(function () {
+  'use strict';
+  var chip = document.getElementById('supportChip');
+  var hint = document.getElementById('opticsHint');
+  var ok = window.LiquidGlass && LiquidGlass.supported;
+  chip.dataset.ok = ok ? 'true' : 'false';
+  chip.innerHTML = '<span class="lg-dot"></span>' + (ok ? 'Chromium · 实时折射可用' : '当前内核不支持 SVG 背景滤镜 · 已降级');
+
+  var glasses = Array.prototype.slice.call(document.querySelectorAll('.liquid-glass'));
+  var handles = glasses.map(function (el) {
+    var o = {};
+    if (el.dataset.lgBand) o.band = parseFloat(el.dataset.lgBand);
+    if (el.dataset.lgStrength) o.strength = parseFloat(el.dataset.lgStrength);
+    if (el.dataset.lgDispersion) o.dispersion = parseFloat(el.dataset.lgDispersion);
+    return LiquidGlass.attach(el, o);
+  });
+
+  var mode = 'svg';
+  var modeSvg = document.getElementById('modeSvg');
+  var modeBlur = document.getElementById('modeBlur');
+  if (!ok) { modeSvg.disabled = true; mode = 'blur'; modeBlur.setAttribute('aria-pressed', 'true'); modeSvg.setAttribute('aria-pressed', 'false'); }
+  function setMode(next) {
+    if (next === 'svg' && !ok) return;
+    mode = next;
+    modeSvg.setAttribute('aria-pressed', String(mode === 'svg'));
+    modeBlur.setAttribute('aria-pressed', String(mode === 'blur'));
+    handles.forEach(function (h) { h.update({ mode: mode }); });
+    renderHint();
+  }
+  modeSvg.addEventListener('click', function () { setMode('svg'); });
+  modeBlur.addEventListener('click', function () { setMode('blur'); });
+
+  var rS = document.getElementById('rStrength');
+  var rD = document.getElementById('rDispersion');
+  var rB = document.getElementById('rBand');
+  var rBl = document.getElementById('rBlur');
+  var vS = document.getElementById('vStrength');
+  var vD = document.getElementById('vDispersion');
+  var vB = document.getElementById('vBand');
+  var vBl = document.getElementById('vBlur');
+  function applyTuning() {
+    var s = parseFloat(rS.value), d = parseFloat(rD.value), b = parseFloat(rB.value), bl = parseFloat(rBl.value);
+    vS.textContent = s.toFixed(2);
+    vD.textContent = d.toFixed(2);
+    vB.textContent = String(b);
+    vBl.textContent = bl.toFixed(1);
+    handles.forEach(function (h) { h.update({ strength: s, dispersion: d, band: b, blur: bl, mode: mode }); });
+    renderHint();
+  }
+  [rS, rD, rB, rBl].forEach(function (r) { r.addEventListener('input', applyTuning); });
+
+  function renderHint() {
+    if (mode !== 'svg' || !ok) {
+      hint.textContent = '当前：磨砂降级 · backdrop-filter: blur(4px / 12px) · 同位置同表面，仅没有边缘弯折';
+      return;
+    }
+    var main = handles[handles.length - 1];
+    var info = main.info();
+    var inst = main.instance ? main.instance() : LiquidGlass.instance(glasses[glasses.length - 1]);
+    var id = inst && inst.id ? inst.id : '';
+    hint.textContent = '当前：SVG 位移折射 · 滤镜 #' + id + ' · 位移贴图 ' + info.width + '×' + info.height + ' · 边带 ' + info.band + 'px · 最大位移 ' + (info.band * 0.98 * parseFloat(rS.value)).toFixed(1) + 'px · feDisplacementMap scale ' + info.scale.toFixed(1);
+  }
+
+  /* ---------- 菜单勾选 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.lg-menu__row'), function (row) {
+    function toggle() { row.setAttribute('aria-checked', row.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); }
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  /* ---------- 播放控件 ---------- */
+  var playBtn = document.getElementById('playBtn');
+  var playIcon = document.getElementById('playIcon');
+  var caption = document.getElementById('sceneCaption');
+  var playing = false;
+  playBtn.addEventListener('click', function () {
+    playing = !playing;
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.setAttribute('aria-label', playing ? '暂停' : '播放');
+    playIcon.innerHTML = playing
+      ? '<rect x="7" y="5" width="4.4" height="16" rx="1.4" fill="#fff"/><rect x="14.6" y="5" width="4.4" height="16" rx="1.4" fill="#fff"/>'
+      : '<path d="M8 5.2v15.6c0 .9 1 1.5 1.8 1L21 14.8c.8-.5.8-1.6 0-2.1L9.8 4.2C9 3.7 8 4.3 8 5.2Z" fill="#fff"/>';
+    caption.textContent = playing ? '播放中 · 圆角曲面边带 20px' : '播放控件 · 圆角曲面边带 20px';
+  });
+
+  /* ---------- 悬浮导航：拖动伸缩 + 420ms 回弹 ---------- */
+  var dock = document.getElementById('dock');
+  var pill = dock.querySelector('.lg-dock__pill');
+  var tabs = Array.prototype.slice.call(dock.querySelectorAll('[role="tab"]'));
+  var active = 0;
+  var drag = null;
+
+  function metrics() {
+    var dr = dock.getBoundingClientRect();
+    return tabs.map(function (t) {
+      var r = t.getBoundingClientRect();
+      return { left: r.left - dr.left, width: r.width, center: r.left - dr.left + r.width / 2 };
+    });
+  }
+  function placePill(center, width, stretch, animate) {
+    var w = width * stretch;
+    pill.style.transition = animate ? '' : 'none';
+    pill.style.width = w.toFixed(2) + 'px';
+    pill.style.transform = 'translateX(' + (center - w / 2).toFixed(2) + 'px)';
+  }
+  function select(index, opts) {
+    opts = opts || {};
+    active = Math.max(0, Math.min(tabs.length - 1, index));
+    tabs.forEach(function (t, i) {
+      var on = i === active;
+      t.setAttribute('aria-selected', String(on));
+      if (on) { t.setAttribute('aria-current', 'page'); t.removeAttribute('tabindex'); }
+      else { t.removeAttribute('aria-current'); t.setAttribute('tabindex', '-1'); }
+    });
+    var m = metrics()[active];
+    placePill(m.center, m.width, 1, opts.animate !== false);
+    if (opts.focus) tabs[active].focus();
+  }
+
+  dock.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    var btn = e.target.closest('.liquid-button');
+    if (!btn) return;
+    e.preventDefault();
+    try { dock.setPointerCapture(e.pointerId); } catch (_) {}
+    // 直接点在别的标签上：先落位，再从新位置起拖
+    if (btn !== tabs[active]) select(tabs.indexOf(btn), { animate: true });
+    drag = { id: e.pointerId, x0: e.clientX, from: active, moved: false, target: active, center: 0 };
+    tabs[active].focus({ preventScroll: true });
+  });
+
+  dock.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 5) return;
+      drag.moved = true;
+      drag.m = metrics();
+      dock.classList.add('is-dragging');
+    }
+    var m = drag.m;
+    var base = m[drag.from];
+    // 选中片跟着指针走，夹在首尾中心之间；横向拉宽最多 16%，越拖越宽
+    var center = Math.max(m[0].center, Math.min(m[m.length - 1].center, base.center + dx));
+    var stretch = 1 + 0.16 * Math.min(1, Math.abs(dx) / 96);
+    drag.center = center;
+    placePill(center, base.width, stretch, false);
+    // 实时高亮最近标签
+    var near = 0, best = Infinity;
+    m.forEach(function (it, i) { var d = Math.abs(it.center - center); if (d < best) { best = d; near = i; } });
+    drag.target = near;
+    tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === near)); });
+  });
+
+  function endDrag(e, cancel) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    try { dock.releasePointerCapture(e.pointerId); } catch (_) {}
+    dock.classList.remove('is-dragging');
+    if (d.moved && !cancel) select(d.target, { animate: true });
+    else select(active, { animate: true });
+  }
+  dock.addEventListener('pointerup', function (e) { endDrag(e, false); });
+  dock.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+
+  dock.addEventListener('keydown', function (e) {
+    var idx = tabs.indexOf(document.activeElement);
+    if (idx < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = Math.min(tabs.length - 1, idx + 1);
+    else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(idx, { animate: true, focus: true }); return; }
+    if (next != null) { e.preventDefault(); select(next, { animate: true, focus: true }); }
+  });
+  // 键盘触发的 click（detail === 0）兜底
+  tabs.forEach(function (t, i) { t.addEventListener('click', function (e) { if (e.detail === 0) select(i, { animate: true }); }); });
+
+  var resizeRaf = 0;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(function () { var m = metrics()[active]; placePill(m.center, m.width, 1, false); });
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { var m = metrics()[active]; placePill(m.center, m.width, 1, false); renderHint(); });
+  }
+
+  // 首次布局
+  select(0, { animate: false });
+  requestAnimationFrame(function () { var m = metrics()[active]; placePill(m.center, m.width, 1, false); renderHint(); });
+  window.addEventListener('load', function () { var m = metrics()[active]; placePill(m.center, m.width, 1, false); renderHint(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+/* ============================================================
+   HarmonyUI · HarmonyOS NEXT 视觉规范覆盖层
+   加载顺序：harmony-ui.css → harmony-pro.css → harmony-light.css → 本文件
+   依据：HarmonyOS 设计规范（NEXT / 5 / 6）
+     主色      #0A59F7  按压 #0846C4
+     语义色    成功 #64BB5C  警告 #ED6F21  危险 #E84026
+     背景      #F1F3F5   卡片 #FFFFFF
+     文字      #182431 / 60% / 40% / 25%
+     圆角      组件 16 / 卡片 24 / 弹窗 32 / 胶囊 999
+     阴影      近无，靠底色分层；只有浮层才投影
+   ============================================================ */
+
+:root {
+  /* ---------- 语义色 ---------- */
+  --hui-primary: #0a59f7;
+  --hui-primary-press: #0846c4;
+  --hui-primary-weak: rgba(10, 89, 247, 0.08);
+  --hui-success: #64bb5c;
+  --hui-success-weak: rgba(100, 187, 92, 0.12);
+  --hui-warning: #ed6f21;
+  --hui-warning-weak: rgba(237, 111, 33, 0.12);
+  --hui-danger: #e84026;
+  --hui-danger-weak: rgba(232, 64, 38, 0.1);
+
+  /* ---------- 底色与文字 ---------- */
+  --hui-bg: #f1f3f5;
+  --hui-card: #ffffff;
+  --hui-fill: #f1f3f5;
+  --hui-fill-press: #e4e7ea;
+  --hui-fg: #182431;
+  --hui-fg-2: rgba(24, 36, 49, 0.6);
+  --hui-fg-3: rgba(24, 36, 49, 0.4);
+  --hui-line: rgba(24, 36, 49, 0.06);
+  --hui-mask: rgba(0, 0, 0, 0.45);
+  --hui-toast-bg: rgba(24, 36, 49, 0.86);
+
+  /* ---------- 圆角 ---------- */
+  --hui-radius-s: 10px;
+  --hui-radius-m: 16px;
+  --hui-radius-l: 20px;
+  --hui-radius-xl: 24px;
+  --hui-radius-2xl: 32px;
+  --hui-radius-pill: 999px;
+
+  /* ---------- 阴影：极轻，靠灰底分层 ---------- */
+  --hui-shadow-1: 0 1px 2px rgba(24, 36, 49, 0.02), 0 4px 16px rgba(24, 36, 49, 0.03);
+  --hui-shadow-2: 0 16px 48px rgba(24, 36, 49, 0.14);
+  --hui-shadow-s: 0 1px 2px rgba(24, 36, 49, 0.04);
+  --hui-shadow-m: 0 4px 16px rgba(24, 36, 49, 0.06);
+  --hui-shadow-l: 0 12px 36px rgba(24, 36, 49, 0.1);
+
+  /* ---------- 品牌色阶：HarmonyOS 蓝 1→10 ---------- */
+  --hui-brand-1: #eaf1ff;
+  --hui-brand-2: #ccdfff;
+  --hui-brand-3: #a3c6ff;
+  --hui-brand-4: #73a5ff;
+  --hui-brand-5: #4080fb;
+  --hui-brand-6: #0a59f7;
+  --hui-brand-7: #0846c4;
+  --hui-brand-8: #063494;
+  --hui-brand-9: #042366;
+  --hui-brand-10: #001440;
+
+  /* ---------- 字体 ---------- */
+  --hui-font: "HarmonyOS Sans SC", "HarmonyOS Sans", "HarmonyOS_Sans_SC", "HuaweiHarmonyOS",
+    "MiSans", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+
+  /* ---------- 沉浸光感：蓝青色系，去掉紫与暖橙 ---------- */
+  --hui-light-a: #2f7bff;
+  --hui-light-b: #0a59f7;
+  --hui-light-c: #6fd3ff;
+  --hui-light-warm: #9cc4ff;
+  --hui-glass-bg: rgba(255, 255, 255, 0.72);
+  --hui-glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --hui-glass-brd: rgba(255, 255, 255, 0.8);
+  --hui-glass-blur: 24px;
+  --hui-glass-hi: rgba(255, 255, 255, 0.78);
+  --hui-glow: rgba(10, 89, 247, 0.34);
+}
+
+[data-theme="dark"] {
+  --hui-primary: #3d7bff;
+  --hui-primary-weak: rgba(61, 123, 255, 0.16);
+  --hui-bg: #101114;
+  --hui-card: #1c1d21;
+  --hui-fill: #26282d;
+  --hui-fill-press: #32353b;
+  --hui-fg: #e6eaf0;
+  --hui-fg-2: rgba(230, 234, 240, 0.6);
+  --hui-fg-3: rgba(230, 234, 240, 0.38);
+  --hui-line: rgba(255, 255, 255, 0.08);
+  --hui-shadow-1: none;
+  --hui-shadow-2: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --hui-glass-bg: rgba(36, 38, 44, 0.66);
+  --hui-glass-bg-strong: rgba(40, 42, 50, 0.82);
+  --hui-glass-brd: rgba(255, 255, 255, 0.1);
+  --hui-glass-hi: rgba(255, 255, 255, 0.08);
+  --hui-glow: rgba(61, 123, 255, 0.4);
+  --hui-brand-1: #10224a; --hui-brand-2: #143069; --hui-brand-3: #18408f;
+  --hui-brand-4: #1c50b5; --hui-brand-5: #2262e0; --hui-brand-6: #3d7bff;
+  --hui-brand-7: #6fa0ff; --hui-brand-8: #a3c6ff; --hui-brand-9: #ccdfff; --hui-brand-10: #eaf1ff;
+}
+
+/* ---------- 全局：字重收一点，鸿蒙不靠粗黑体取胜 ---------- */
+body { letter-spacing: 0; }
+
+/* ---------- 按钮：胶囊 + 500 字重 + 实心蓝 ---------- */
+.hui-btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--hui-radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: transform 0.12s var(--hui-ease), background-color 0.2s, opacity 0.2s, color 0.2s;
+}
+.hui-btn--primary { background: var(--hui-primary); color: #fff; }
+.hui-btn--primary:active { background: var(--hui-primary-press); }
+.hui-btn--secondary { background: var(--hui-primary-weak); color: var(--hui-primary); }
+.hui-btn--secondary:active { background: rgba(10, 89, 247, 0.16); }
+.hui-btn--text { background: transparent; color: var(--hui-primary); }
+.hui-btn--text:active { background: var(--hui-primary-weak); }
+.hui-btn--danger { background: var(--hui-danger); color: #fff; }
+.hui-btn--danger-weak { background: var(--hui-danger-weak); color: var(--hui-danger); }
+.hui-btn--sm { height: 32px; padding: 0 14px; font-size: 13px; }
+.hui-btn--lg { height: 48px; padding: 0 28px; font-size: 17px; }
+.hui-btn--circle { width: 40px; padding: 0; }
+.hui-btn--lg.hui-btn--circle { width: 48px; }
+
+/* 光感按钮改成鸿蒙蓝实心 + 柔光，不做紫青渐变 */
+.hui-btn--light {
+  color: #fff;
+  background: var(--hui-primary);
+  box-shadow: 0 6px 18px -4px rgba(10, 89, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+[data-hui-light="on"] .hui-btn--primary {
+  background: var(--hui-primary);
+  box-shadow: 0 6px 18px -4px rgba(10, 89, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+[data-hui-light="on"] .hui-progress__bar,
+[data-hui-light="on"] .hui-switch input:checked + .hui-switch__track {
+  background: var(--hui-primary);
+}
+[data-hui-light="on"] .hui-pager.is-active { background: var(--hui-primary); }
+
+/* ---------- 卡片：纯白 + 24 圆角 + 无投影（灰底分层） ---------- */
+.hui-card {
+  background: var(--hui-card);
+  border-radius: var(--hui-radius-xl);
+  box-shadow: var(--hui-shadow-1);
+  border: 0;
+  padding: 16px;
+}
+.hui-card--lg { border-radius: 28px; padding: 20px; }
+.hui-card--flat { box-shadow: none; background: var(--hui-fill); }
+.hui-card--bordered { box-shadow: none; border: 1px solid var(--hui-line); }
+.hui-card--interactive:hover { transform: translateY(-1px); box-shadow: var(--hui-shadow-m); }
+
+/* ---------- 列表 / 单元格：分组圆角，分隔线缩进 ---------- */
+.hui-list {
+  background: var(--hui-card);
+  border-radius: var(--hui-radius-l);
+  overflow: hidden;
+  box-shadow: none;
+}
+.hui-list--flat { background: var(--hui-card); }
+.hui-cell { min-height: 56px; padding: 14px 16px; font-size: 16px; }
+.hui-cell + .hui-cell::before { left: 16px; right: 16px; }
+
+/* ---------- 开关：44 × 26，圆点 22 ---------- */
+.hui-switch__track { width: 44px; height: 26px; }
+.hui-switch__track::after { width: 22px; height: 22px; top: 2px; left: 2px; box-shadow: 0 1px 4px rgba(24, 36, 49, 0.22); }
+.hui-switch input:checked + .hui-switch__track::after { transform: translateX(18px); }
+
+/* ---------- 输入框：填充式，无描边，圆角 20 ---------- */
+.hui-input-wrap {
+  border-radius: var(--hui-radius-l);
+  background: var(--hui-fill);
+  border: 1.5px solid transparent;
+  min-height: 48px;
+  padding: 0 16px;
+  box-shadow: none;
+}
+.hui-input-wrap:focus-within { border-color: var(--hui-primary); background: var(--hui-card); }
+.hui-input-wrap--pill { border-radius: 999px; }
+.hui-input-wrap--textarea { border-radius: var(--hui-radius-l); padding: 12px 16px; }
+
+/* ---------- 分段控制器：灰底 + 白胶囊 ---------- */
+.hui-segment { background: var(--hui-fill); border-radius: var(--hui-radius-pill); padding: 3px; gap: 0; }
+.hui-segment__item { border-radius: var(--hui-radius-pill); padding: 0 16px; height: 32px; font-weight: 400; color: var(--hui-fg-2); }
+.hui-segment__item.is-active { background: var(--hui-card); color: var(--hui-fg); font-weight: 600; box-shadow: 0 1px 4px rgba(24, 36, 49, 0.08); }
+[data-hui-light="on"] .hui-segment__item.is-active { background: var(--hui-glass-bg-strong); box-shadow: 0 1px 6px rgba(24, 36, 49, 0.1), inset 0 1px 0 var(--hui-glass-hi); }
+
+/* ---------- 标签页：下划线式，指示条短而圆 ---------- */
+.hui-tabs { border-bottom: 1px solid var(--hui-line); gap: 20px; }
+.hui-tab { font-weight: 400; color: var(--hui-fg-2); font-size: 15px; padding: 10px 2px; }
+.hui-tab.is-active { color: var(--hui-primary); font-weight: 600; }
+.hui-tab.is-active::after { height: 3px; border-radius: 3px; }
+
+/* ---------- 底部标签栏：通栏白底 + 细线，激活蓝色 ---------- */
+.hui-tabbar { height: 58px; background: var(--hui-card); border-top: 1px solid var(--hui-line); }
+.hui-tabbar__item { font-size: 10px; gap: 2px; }
+.hui-tabbar__item .hui-icon { font-size: 24px; }
+.hui-tabbar__item.is-active { color: var(--hui-primary); font-weight: 600; }
+
+/* ---------- 导航栏 ---------- */
+.hui-navbar { height: 48px; background: transparent; border: 0; padding: 0 8px; }
+.hui-navbar__title { font-size: 18px; font-weight: 600; letter-spacing: 0; }
+.hui-navbar__btn { width: 40px; height: 40px; border-radius: 50%; }
+
+/* ---------- 弹窗 / 对话框：32 圆角，白底，按钮分隔线极浅 ---------- */
+.hui-dialog { border-radius: var(--hui-radius-2xl); width: min(300px, 80vw); box-shadow: var(--hui-shadow-2); }
+.hui-dialog__title { padding: 26px 24px 0; font-size: 18px; font-weight: 600; }
+.hui-dialog__body { padding: 10px 24px 24px; font-size: 15px; line-height: 1.55; }
+.hui-dialog__actions { border-top: 1px solid var(--hui-line); }
+.hui-dialog__btn { height: 50px; font-size: 16px; font-weight: 400; }
+
+/* ---------- 底部操作表：大圆角上滑，玻璃底 ---------- */
+.hui-sheet__panel { border-radius: 24px 24px 0 0; padding: 8px 0 0; }
+.hui-sheet__item { height: 56px; font-size: 16px; font-weight: 400; }
+
+/* ---------- Toast：底部胶囊 ---------- */
+.hui-toast { border-radius: 20px; padding: 10px 18px; font-size: 14px; }
+[data-hui-light="on"] .hui-toast,
+[data-hui-light="on"] .hui-notify {
+  background: rgba(30, 38, 52, 0.72);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- 标签 / 徽标 ---------- */
+.hui-tag { border-radius: 8px; height: 24px; padding: 0 8px; font-size: 12px; font-weight: 400; }
+.hui-tag--round { border-radius: 999px; }
+.hui-badge { border-radius: 999px; font-weight: 500; }
+
+/* ---------- 进度 / 环形 ---------- */
+.hui-progress { border-radius: 999px; }
+.hui-ring--success { background: conic-gradient(var(--hui-success) calc(var(--val) * 1%), var(--hui-success-weak) 0); }
+.hui-ring--warning { background: conic-gradient(var(--hui-warning) calc(var(--val) * 1%), var(--hui-warning-weak) 0); }
+.hui-ring--danger { background: conic-gradient(var(--hui-danger) calc(var(--val) * 1%), var(--hui-danger-weak) 0); }
+
+/* ---------- 表格：去描边，靠行底分隔 ---------- */
+.hui-table th { font-weight: 500; color: var(--hui-fg-2); font-size: 13px; background: var(--hui-fill); }
+.hui-table td, .hui-table th { border-bottom: 1px solid var(--hui-line); padding: 12px 12px; }
+.hui-table-wrap { border-radius: var(--hui-radius-l); }
+
+/* ---------- 玻璃面：更白、更柔，少一点“赛博” ---------- */
+.hui-glass {
+  background: var(--hui-glass-bg);
+  -webkit-backdrop-filter: blur(var(--hui-glass-blur)) saturate(1.35);
+  backdrop-filter: blur(var(--hui-glass-blur)) saturate(1.35);
+  border: 1px solid var(--hui-glass-brd);
+  box-shadow: 0 8px 30px rgba(24, 36, 49, 0.06), inset 0 1px 0 var(--hui-glass-hi);
+}
+[data-hui-light="on"] .hui-card,
+[data-hui-light="on"] .hui-list,
+[data-hui-light="on"] .hui-collapse,
+[data-hui-light="on"] .hui-menu,
+[data-hui-light="on"] .hui-stat,
+[data-hui-light="on"] .hui-descriptions,
+[data-hui-light="on"] .hui-table-wrap,
+[data-hui-light="on"] .hui-dialog,
+[data-hui-light="on"] .hui-drawer,
+[data-hui-light="on"] .hui-navbar {
+  background: var(--hui-glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  border: 1px solid var(--hui-glass-brd);
+  box-shadow: 0 8px 30px rgba(24, 36, 49, 0.06), inset 0 1px 0 var(--hui-glass-hi);
+}
+
+/* ---------- 极光底：收低饱和度，蓝青雾光 ---------- */
+.hui-aurora__blob { opacity: 0.38; filter: blur(90px); }
+.hui-aurora__blob--1 { width: 50vw; height: 50vw; left: -14vw; top: -18vw; }
+.hui-aurora__blob--2 { width: 42vw; height: 42vw; right: -10vw; top: 6vh; }
+.hui-aurora__blob--3 { width: 46vw; height: 46vw; left: 20vw; bottom: -26vw; }
+.hui-aurora__blob--4 { width: 26vw; height: 26vw; right: 16vw; bottom: 8vh; opacity: 0.2; }
+[data-theme="dark"] .hui-aurora__blob { opacity: 0.3; }
+
+/* ---------- 渐变描边：鸿蒙蓝→青 ---------- */
+.hui-edge-glow::after {
+  background: linear-gradient(135deg, rgba(10, 89, 247, 0.85), rgba(111, 211, 255, 0.35) 50%, rgba(10, 89, 247, 0.7));
+}
+
+/* ---------- 外发光：统一蓝系 ---------- */
+.hui-glow--blue { --hui-glow: rgba(10, 89, 247, 0.4); }
+.hui-glow--purple { --hui-glow: rgba(61, 123, 255, 0.38); }
+.hui-glow--green { --hui-glow: rgba(100, 187, 92, 0.38); }
+.hui-glow--orange { --hui-glow: rgba(237, 111, 33, 0.34); }

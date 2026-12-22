@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>融合 · 鸿蒙沉浸光感 × 液态玻璃 · Fusion</title>
+<link rel="stylesheet" href="fusion.css">
+</head>
+<body class="fw">
+<div class="fw-wrap">
+
+  <header class="fw-head">
+    <p class="fw-kicker">FUSION · HARMONYOS × LIQUID GLASS × OPEN SOURCE</p>
+    <h1>一层玻璃，三种语言</h1>
+    <p class="fw-lead">把鸿蒙的语义 token 与沉浸光感、Apple / StyleKit 的液态玻璃折射，以及开源方案里的工程做法揉成一套：<b>视效</b>定材质与层级，<b>动效</b>只讲物理与时长，<b>操作逻辑</b>管准入、状态与降级。三者各管一段，互不抢戏。</p>
+    <div class="fw-badges">
+      <span class="fw-badge" id="tierBadge"><i></i>检测中…</span>
+      <span class="fw-badge"><i></i>玻璃 5 处 · 真折射</span>
+      <span class="fw-badge"><i></i>内容层全实色</span>
+      <a class="fw-switch" href="desktop.html">看电脑端效果 →</a>
+      <a class="fw-switch" href="workbench.html" style="background:var(--f-brand)">功能版工作台 →</a>
+      <a class="fw-switch" href="components.html">组件库 43 件 →</a>
+    </div>
+  </header>
+
+  <main class="fw-grid">
+
+    <!-- ================= 手机 ================= -->
+    <div class="fw-phone-col">
+      <div class="demo-bar" role="group" aria-label="自动演示控制" data-running="false">
+        <div class="demo-bar__row">
+          <button class="demo-btn demo-btn--main" id="demoToggle" type="button" aria-pressed="false">继续自动演示</button>
+          <button class="demo-btn" id="demoReplay" type="button">重播</button>
+          <button class="demo-btn" id="demoSpeed" type="button" aria-label="演示速度，点击切换">1×</button>
+        </div>
+        <p class="demo-cap" id="demoCap" aria-live="polite">准备自动演示…</p>
+        <div class="demo-track" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="phone-fit" id="phoneFit">
+      <div class="phone" id="phone" data-playing="false">
+
+        <!-- 视效 · 环境层：鸿蒙极光 -->
+        <div class="scene" aria-hidden="true">
+          <span class="scene__blob b1"></span>
+          <span class="scene__blob b2"></span>
+          <span class="scene__blob b3"></span>
+          <span class="scene__blob b4"></span>
+          <span class="scene__horizon"></span>
+          <span class="scene__ring"></span>
+          <span class="scene__grid"></span>
+          <span class="scene__ghost">FOCUS</span>
+          <span class="scene__line"></span>
+        </div>
+
+        <div class="app">
+          <div class="statusbar">
+            <span>09:41</span>
+            <span class="statusbar__icons" aria-hidden="true">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="3.5" stroke="currentColor" stroke-opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/><path d="M22 4v4c1-.3 1.6-1 1.6-2S23 4.3 22 4Z" fill="currentColor" fill-opacity=".5"/></svg>
+            </span>
+          </div>
+
+          <!-- 操作层：清透玻璃 · 搜索 -->
+          <label class="glass search" data-lg-band="14">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="search" placeholder="搜索专注记录、任务" aria-label="搜索专注记录、任务" autocomplete="off">
+          </label>
+
+          <div class="hero">
+            <p class="hero__date">12月22日 · 周二</p>
+            <h2 class="hero__hello">下午好，林</h2>
+            <p class="hero__sub">屏幕之外，还有一整个下午。</p>
+          </div>
+
+          <!-- 内容层：实色纸面 -->
+          <section class="solid-card" id="card" aria-label="专注概览">
+            <div class="card__top">
+              <span class="card__label" id="cardLabel">今日专注</span>
+              <button class="glass chip press" id="chip" type="button" data-lg-band="9" data-lg-autotone data-liquid-tone="light">详情 ›</button>
+            </div>
+            <div class="card__stat">
+              <span class="card__num" id="cardNum">2:40</span>
+              <span class="card__unit" id="cardUnit">小时 : 分钟 · 今日累计</span>
+            </div>
+            <div class="progress" aria-hidden="true"><span id="cardBar"></span></div>
+
+            <ul class="rows">
+              <li class="row">
+                <span class="row__ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 4.2c1.8-.8 3.6-.8 5.5 0v7.4c-1.9-.8-3.7-.8-5.5 0zM13.5 4.2c-1.8-.8-3.6-.8-5.5 0v7.4c1.9-.8 3.7-.8 5.5 0z"/></svg></span>
+                <span class="row__t">阅读 · 深度工作</span>
+                <span class="row__m">50 分钟</span>
+              </li>
+              <li class="row">
+                <span class="row__ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 2.8l2 2-6.6 6.6-2.4.4.4-2.4zM9.8 4.2l2 2"/></svg></span>
+                <span class="row__t">写作 · 周报</span>
+                <span class="row__m">35 分钟</span>
+              </li>
+              <li class="row">
+                <span class="row__ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="4.2" r="1.9"/><path d="M3 12.8c1.4-2.2 3-3.3 5-3.3s3.6 1.1 5 3.3"/></svg></span>
+                <span class="row__t">冥想 · 呼吸</span>
+                <span class="row__m">15 分钟</span>
+              </li>
+            </ul>
+
+            <button class="btn-primary" id="startBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
+              开始专注
+            </button>
+          </section>
+
+          <!-- 操作层：着色玻璃环境音 + 圆形玻璃播放键 -->
+          <div class="quick">
+            <div class="glass glass--tinted ambient" data-lg-band="16">
+              <div>
+                <p class="ambient__label">环境音</p>
+                <p class="ambient__name">雨落窗台</p>
+              </div>
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <button class="glass press play" id="play" type="button" aria-label="播放环境音" aria-pressed="false" data-lg-band="20">
+              <svg class="ico ico--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
+              <svg class="ico ico--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.8" height="12" rx="1.3"/><rect x="13.4" y="6" width="3.8" height="12" rx="1.3"/></svg>
+            </button>
+          </div>
+
+          <!-- 操作层：悬浮胶囊底栏（可拖动 / 方向键） -->
+          <div class="glass dock" id="dock" role="tablist" aria-label="主导航" data-lg-band="18">
+            <span class="dock__pill" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" aria-current="page">今日</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1">专注</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1">数据</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1">我的</button>
+          </div>
+
+          <span class="home-indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+      </div>
+
+      <p class="fw-phone-note">底栏可按住横拖、方向键 / Home / End 切换；播放键切环境音；玻璃上移动指针能看到追光与边带折射。手指碰到手机即暂停演示、交还手动。</p>
+    </div>
+
+    <!-- ================= 说明 ================= -->
+    <aside class="fw-notes">
+
+      <section class="note">
+        <div class="note__head"><h2 class="note__zh">视效</h2><span class="note__en">VISUAL · 材质三层</span></div>
+        <p class="note__tag">谁上玻璃、谁守实色，先定死；光只做点缀，不做皮肤。</p>
+        <ul>
+          <li><b>环境层 · 极光</b>　鸿蒙极光（<code>#0A59F7</code> / <code>#2BC4D9</code> / <code>#6D5CFF</code>）只铺在底层，给玻璃提供可折的细节：光斑、细网格、光环、大字水印。细节不足，折射就看不见。</li>
+          <li><b>内容层 · 纸面</b>　正文、数字、列表全部落在 StyleKit 实色纸面 <code>#F3F2ED</code> + 墨色 <code>#202929</code>；主操作按钮沿用鸿蒙主色 <code>#0A59F7</code>、按下 <code>#0846C4</code>、圆角 <code>24 / 28 / 32</code>。</li>
+          <li><b>操作层 · 玻璃三档</b>　清透（搜索框、详情 chip）/ 着色（环境音卡，深色填充压噪声）/ 胶囊（底栏、圆形播放键）。1px 亮边 + 顶缘内高光 + 9–20px 边带折射 + <code>0.06</code> 轻色散，中心保持清晰。</li>
+          <li><b>光源自适应</b>　玻璃压到纸面上自动切浅色（<code>data-liquid-tone="light"</code>）：文字转墨色、填充转纸色——取自 nico-glass-kit 的 overLight 思路。</li>
+        </ul>
+      </section>
+
+      <section class="note note--motion">
+        <div class="note__head"><h2 class="note__zh">动效</h2><span class="note__en">MOTION · 只动三样</span></div>
+        <p class="note__tag">只动 transform 与 opacity；滤镜、位移贴图绝不逐帧重算。</p>
+        <ul>
+          <li><b>三档时长</b>　压感 <code>110ms</code> 收 0.96 → 松手 <code>420ms</code> 过冲回弹 <code>cubic-bezier(.26,1.55,.52,1)</code>；界面态（底色、高光、描边）<code>260ms</code>；内容切换 <code>300ms</code> 上浮 8px 淡入。鸿蒙的弹性与 StyleKit 的 press / release 在此合并。</li>
+          <li><b>追光</b>　指针位置写进 <code>--lg-mx / --lg-my</code>，玻璃表面径向高光跟随（鸿蒙追光，不触发滤镜重算）。</li>
+          <li><b>扫光</b>　按下瞬间一道 620ms 斜向高光扫过玻璃，只播一次，不循环。</li>
+          <li><b>环境呼吸</b>　极光 17–24s 缓慢漂移；环境音播放时声波条才跳动，播放键图标弹性形变——动效跟随状态，不做装饰。</li>
+          <li><b>收得住</b>　<code>prefers-reduced-motion</code> 下漂移、回弹、扫光、上浮全部归零。</li>
+        </ul>
+      </section>
+
+      <section class="note note--logic">
+        <div class="note__head"><h2 class="note__zh">操作逻辑</h2><span class="note__en">LOGIC · 准入与状态</span></div>
+        <p class="note__tag">玻璃是操作层的语言，不是可随手贴的皮肤。</p>
+        <ul>
+          <li><b>准入规则</b>　只有浮动的、可操作的、临时出现的元素才上玻璃；内容卡片一律实色。这条来自 StyleKit，也是整套系统的底线。</li>
+          <li><b>状态机</b>　default → hover（追光）→ press（0.96 + 扫光）→ focus-visible（<code>#C7E4E5</code> 描边，纸面上用 <code>#557B79</code>）→ disabled（.55）；选中态同时写 <code>aria-selected</code> / <code>aria-current</code>。</li>
+          <li><b>底栏手势</b>　整条胶囊可按住拖：选中片跟手、横向拉伸 ≤16%，松手按最近中心 420ms 回弹落位；方向键 / Home / End 等效，行为写在 JS，皮肤写在 CSS（Radix 无样式原语 + shadcn 可整块拷走）。</li>
+          <li><b>降级阶梯</b>　E0 真折射 → E1 磨砂（Safari / Firefox 自动落回同位置 blur）→ E2 实色（降低透明度 / 强制对比）。表面、圆角、高光不变，只减光学。</li>
+          <li><b>触达</b>　所有可点目标 ≥44px；输入框保留原生 <code>&lt;input type="search"&gt;</code>，语义与快捷键不被皮肤吃掉。</li>
+        </ul>
+      </section>
+
+      <section class="note note--src">
+        <p><b>拼图来源</b>　鸿蒙 NEXT token 与沉浸光感（追光 / 极光 / 主色）｜StyleKit《液态玻璃 v1.0.0》（纸面墨色、玻璃只属操作层、press / release）｜nico-glass-kit（overLight 自动翻转、共享位移贴图）｜Pi-zzy/liquid-glass（SDF 折射与色散默认值）｜Radix / shadcn（行为与皮肤分离、可拷走）。真折射由 <code>../liquid-glass/liquid-glass-optics.js</code> 提供，本页不重复造轮子。</p>
+      </section>
+
+    </aside>
+  </main>
+
+  <p class="fw-foot">Fusion 是「视效 / 动效 / 操作逻辑」三层规则的合流示范：鸿蒙管语义与主色，StyleKit 管纸面与玻璃边界，开源社区管光学与工程降级。手机屏内的 5 处玻璃各挂 1 个位移滤镜，其余全部实色。</p>
+</div>
+
+<script src="liquid-glass-optics.js"></script>
+<script>/* 玻璃脚本若没加载到，兜一层空壳：组件照样可点、可键盘，只是没有折射 */
+window.LiquidGlass || (window.LiquidGlass = { supported: false, attach: function () { return { refresh: function () {} }; }, instance: function () { return { refresh: function () {} }; }, update: function () {}, destroy: function () {}, mountAll: function () { return []; } });</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var phone = $('#phone');
+
+  /* ---------- 1. 挂载折射 ---------- */
+  var ok = !!(window.LiquidGlass && LiquidGlass.supported);
+  var glasses = $$('.glass', phone);
+  glasses.forEach(function (el) {
+    var o = {};
+    if (el.dataset.lgBand) o.band = parseFloat(el.dataset.lgBand);
+    if (el.dataset.lgStrength) o.strength = parseFloat(el.dataset.lgStrength);
+    if (el.dataset.lgDispersion) o.dispersion = parseFloat(el.dataset.lgDispersion);
+    LiquidGlass.attach(el, o);
+  });
+
+  /* ---------- 2. 降级阶梯徽标 ---------- */
+  var reduceT = window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  var tier = $('#tierBadge');
+  tier.dataset.ok = String(ok && !reduceT);
+  tier.innerHTML = '<i></i>' + (reduceT
+    ? 'E2 · 实色降级 · 系统要求降低透明度'
+    : ok
+      ? 'E0 · SVG 位移折射 · Chromium 实时可用'
+      : 'E1 · 磨砂降级 · 当前内核不支持滤镜折射');
+
+  /* ---------- 3. overLight：玻璃压到纸面自动转浅色 ---------- */
+  var autos = $$('[data-lg-autotone]', phone);
+  var solids = $$('.solid-card', phone);
+  function syncTone() {
+    var pr = phone.getBoundingClientRect();
+    autos.forEach(function (g) {
+      var r = g.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - pr.left;
+      var cy = r.top + r.height / 2 - pr.top;
+      var light = solids.some(function (s) {
+        var q = s.getBoundingClientRect();
+        return cx >= q.left - pr.left && cx <= q.right - pr.left && cy >= q.top - pr.top && cy <= q.bottom - pr.top;
+      });
+      g.setAttribute('data-liquid-tone', light ? 'light' : 'dark');
+    });
+  }
+
+  /* ---------- 4. 玻璃按压缩放 + 扫光 ---------- */
+  $$('.press', phone).forEach(function (el) {
+    el.addEventListener('pointerdown', function () {
+      el.classList.remove('is-glint');
+      void el.offsetWidth;
+      el.classList.add('is-glint');
+    });
+    el.addEventListener('animationend', function (e) {
+      if (e.animationName === 'glint') el.classList.remove('is-glint');
+    });
+  });
+
+  /* ---------- 5. 环境音播放 ---------- */
+  var play = $('#play');
+  play.addEventListener('click', function () {
+    var on = play.getAttribute('aria-pressed') !== 'true';
+    play.setAttribute('aria-pressed', String(on));
+    play.setAttribute('aria-label', on ? '暂停环境音' : '播放环境音');
+    phone.dataset.playing = String(on);
+  });
+
+  /* ---------- 6. 底栏：拖动伸缩 + 420ms 回弹 + 键盘 ---------- */
+  var dock = $('#dock');
+  var pill = $('.dock__pill', dock);
+  var tabs = $$('[role="tab"]', dock);
+  var active = 0, drag = null;
+
+  var TABS = [
+    { label: '今日专注', num: '2:40', unit: '小时 : 分钟 · 今日累计', p: 0.58 },
+    { label: '专注计时', num: '25:00', unit: '番茄钟 · 第 2 轮', p: 0.40 },
+    { label: '本周趋势', num: '14.5h', unit: '较上周 +12%', p: 0.82 },
+    { label: '我的目标', num: '6/8', unit: '本周达成天数', p: 0.75 }
+  ];
+  var card = $('#card'), cLabel = $('#cardLabel'), cNum = $('#cardNum'), cUnit = $('#cardUnit'), cBar = $('#cardBar');
+
+  function applyTab(i) {
+    var d = TABS[i];
+    cLabel.textContent = d.label;
+    cNum.textContent = d.num;
+    cUnit.textContent = d.unit;
+    cBar.style.transform = 'scaleX(' + d.p + ')';
+    card.classList.remove('is-swap');
+    void card.offsetWidth;
+    card.classList.add('is-swap');
+  }
+
+  /* 手机被等比缩小（fitPhone）时，getBoundingClientRect 拿到的是缩放后的像素，
+     而选中片写的是手机内部坐标，所以统一除以缩放比 */
+  function phoneScale() {
+    var w = phone.getBoundingClientRect().width;
+    return w > 0 ? w / 390 : 1;
+  }
+  function metrics() {
+    var dr = dock.getBoundingClientRect();
+    var s = phoneScale();
+    return tabs.map(function (t) {
+      var r = t.getBoundingClientRect();
+      return { width: r.width / s, center: (r.left - dr.left) / s + r.width / s / 2 };
+    });
+  }
+  function placePill(center, width, stretch, animate) {
+    var w = width * stretch;
+    pill.style.transition = animate ? '' : 'none';
+    pill.style.width = w.toFixed(2) + 'px';
+    pill.style.transform = 'translateX(' + (center - w / 2).toFixed(2) + 'px)';
+  }
+  function select(index, opts) {
+    opts = opts || {};
+    active = Math.max(0, Math.min(tabs.length - 1, index));
+    tabs.forEach(function (t, i) {
+      var on = i === active;
+      t.setAttribute('aria-selected', String(on));
+      if (on) { t.setAttribute('aria-current', 'page'); t.removeAttribute('tabindex'); }
+      else { t.removeAttribute('aria-current'); t.setAttribute('tabindex', '-1'); }
+    });
+    var m = metrics()[active];
+    placePill(m.center, m.width, 1, opts.animate !== false);
+    if (opts.focus) tabs[active].focus();
+    if (opts.content !== false) applyTab(active);
+  }
+
+  dock.addEventListener('pointerdown', function (e) {
+    var btn = e.target.closest('[role="tab"]');
+    if (!btn) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { dock.setPointerCapture(e.pointerId); } catch (_) {}
+    if (btn !== tabs[active]) select(tabs.indexOf(btn), { animate: true });
+    drag = { id: e.pointerId, x0: e.clientX, from: active, moved: false, target: active };
+    tabs[active].focus({ preventScroll: true });
+  });
+
+  dock.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = (e.clientX - drag.x0) / phoneScale();
+    if (!drag.moved) {
+      if (Math.abs(dx) < 5) return;
+      drag.moved = true;
+      drag.m = metrics();
+      dock.classList.add('is-dragging');
+    }
+    var m = drag.m;
+    var base = m[drag.from];
+    var center = Math.max(m[0].center, Math.min(m[m.length - 1].center, base.center + dx));
+    var stretch = 1 + 0.16 * Math.min(1, Math.abs(dx) / 96);
+    placePill(center, base.width, stretch, false);
+    var near = 0, best = Infinity;
+    m.forEach(function (it, i) { var d = Math.abs(it.center - center); if (d < best) { best = d; near = i; } });
+    drag.target = near;
+    tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === near)); });
+  });
+
+  function endDrag(e, cancel) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    try { dock.releasePointerCapture(e.pointerId); } catch (_) {}
+    dock.classList.remove('is-dragging');
+    select(d.moved && !cancel ? d.target : active, { animate: true });
+  }
+  dock.addEventListener('pointerup', function (e) { endDrag(e, false); });
+  dock.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+
+  dock.addEventListener('keydown', function (e) {
+    var idx = tabs.indexOf(document.activeElement);
+    if (idx < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = Math.min(tabs.length - 1, idx + 1);
+    else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(idx, { animate: true, focus: true }); return; }
+    if (next != null) { e.preventDefault(); select(next, { animate: true, focus: true }); }
+  });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function (e) { if (e.detail === 0) select(i, { animate: true }); });
+  });
+
+  /* ---------- 7. 布局同步 ---------- */
+  /* 视口不够高时把手机等比缩小，让「底栏 + 控制条」整块留在首屏；桌面双栏才启用 */
+  var fit = document.getElementById('phoneFit');
+  function fitPhone() {
+    var s = 1;
+    if (window.innerWidth > 880) {
+      var top = fit.getBoundingClientRect().top;
+      var avail = window.innerHeight - top - 40;
+      s = Math.max(0.68, Math.min(1, avail / 844));
+    }
+    fit.style.width = (390 * s).toFixed(2) + 'px';
+    fit.style.height = (844 * s).toFixed(2) + 'px';
+    phone.style.transform = s < 0.999 ? 'scale(' + s.toFixed(4) + ')' : '';
+  }
+  function relayout() {
+    fitPhone();
+    var m = metrics()[active];
+    placePill(m.center, m.width, 1, false);
+    syncTone();
+  }
+  var raf = 0;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(relayout);
+  });
+  select(0, { animate: false, content: false });
+  requestAnimationFrame(relayout);
+  window.addEventListener('load', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+})();
+</script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Liquid Glass · StyleKit v1.0.0 规范落地（Web / Electron / Android WebView）
+   纸面 #F3F2ED · 墨色 #202929 · 深海场景 #25414A · 盐雾 #E4EFEB
+   玻璃只属于操作层：搜索、按钮、菜单、悬浮导航；正文留在实色卡片上。
+   ========================================================================== */
+
+.liquid-system {
+  --liquid-paper: #f3f2ed;
+  --liquid-ink: #202929;
+  --liquid-muted: #4c5d57;
+  --liquid-scene: #25414a;
+  --liquid-glint: rgb(255 255 255 / 62%);
+  --liquid-rim: rgb(255 255 255 / 25%);
+  --liquid-clear-fill: rgb(15 25 32 / 21%);
+  --liquid-tinted-fill: rgb(17 29 37 / 88%);
+  --liquid-opaque: #20343b;
+  --liquid-on-glass: #fff;
+  --liquid-selection: rgb(255 255 255 / 18%);
+  --liquid-placeholder: #d5e0e0;
+  --liquid-focus: #c7e4e5;
+  --liquid-focus-on-paper: #557b79;
+  --liquid-panel-radius: 24px;
+  --liquid-press: 110ms;
+  --liquid-release: 420ms cubic-bezier(.26, 1.55, .52, 1);
+  color: var(--liquid-ink);
+  background: var(--liquid-paper);
+  font-family: "HarmonyOS Sans SC", "Source Han Sans CN", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.liquid-system *, .liquid-system *::before, .liquid-system *::after { box-sizing: border-box; }
+
+.liquid-system [data-liquid-tone="light"] {
+  --liquid-clear-fill: rgb(243 242 237 / 68%);
+  --liquid-tinted-fill: rgb(243 242 237 / 92%);
+  --liquid-opaque: #f3f2ed;
+  --liquid-on-glass: #202929;
+  --liquid-selection: rgb(32 41 41 / 12%);
+  --liquid-placeholder: #4c5d57;
+  --liquid-focus: var(--liquid-focus-on-paper);
+}
+
+/* ---------- 场景画布：玻璃需要可透可折的细节 ---------- */
+.liquid-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--liquid-panel-radius);
+  color: #fff;
+  background:
+    repeating-linear-gradient(163deg, transparent 0 19px, rgb(221 239 234 / 16%) 20px 21px),
+    radial-gradient(120% 90% at 78% 12%, rgb(199 228 229 / 22%), transparent 56%),
+    linear-gradient(140deg, #18262e, var(--liquid-scene) 62%, #486d72);
+  isolation: isolate;
+}
+.liquid-scene__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.liquid-scene__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(199 228 229 / 14%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(199 228 229 / 14%) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  opacity: .55;
+}
+.liquid-scene__ghost {
+  position: absolute;
+  right: -6px;
+  bottom: 84px;
+  z-index: 0;
+  margin: 0;
+  font-size: 92px;
+  line-height: .82;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: rgb(199 228 229 / 12%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.liquid-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+/* ---------- 玻璃本体 ---------- */
+.liquid-glass {
+  --liquid-fill: var(--liquid-clear-fill);
+  --liquid-blur: blur(4px);
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid var(--liquid-rim);
+  border-radius: var(--liquid-panel-radius);
+  color: var(--liquid-on-glass);
+  background-color: var(--liquid-opaque);
+  box-shadow:
+    inset 0 1px 0 var(--liquid-glint),
+    0 8px 24px -18px rgb(8 24 38 / 55%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.liquid-glass--tinted {
+  --liquid-fill: var(--liquid-tinted-fill);
+  --liquid-blur: blur(12px);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    background-color: var(--liquid-fill);
+    -webkit-backdrop-filter: var(--liquid-blur);
+    backdrop-filter: var(--liquid-blur);
+  }
+}
+
+/* 真实折射：由 liquid-glass-optics.js 生成位移滤镜并写入 --liquid-refraction-filter */
+.liquid-glass[data-liquid-optics="svg"] {
+  -webkit-backdrop-filter: var(--liquid-refraction-filter, var(--liquid-blur));
+  backdrop-filter: var(--liquid-refraction-filter, var(--liquid-blur));
+}
+
+/* 随指针变化的细边高光：只在玻璃表面叠一层极淡白光，不影响文字对比 */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120px circle at var(--lg-mx, 28%) var(--lg-my, 0%), rgb(255 255 255 / 26%), transparent 62%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.liquid-glass[data-liquid-hover="on"]::after { opacity: 1; }
+.liquid-glass > * { position: relative; z-index: 1; }
+
+/* 圆角玻璃片（播放按钮这类曲面更强的控件） */
+.liquid-glass--round { border-radius: 50%; }
+
+/* ---------- 布局小件 ---------- */
+.liquid-content {
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #d9e0db;
+  border-radius: var(--liquid-panel-radius);
+  background: #fff;
+  color: var(--liquid-ink);
+}
+
+.liquid-dock {
+  display: flex;
+  gap: 4px;
+  max-inline-size: 100%;
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.liquid-button,
+.liquid-input {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  border: 0;
+  background: transparent;
+}
+
+.liquid-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.liquid-pressable {
+  transition: transform var(--liquid-release);
+  will-change: transform;
+  touch-action: manipulation;
+}
+.liquid-pressable:active:not(:disabled) {
+  transform: scale(.96);
+  transition-duration: var(--liquid-press);
+}
+
+.liquid-button:disabled { opacity: .55; cursor: not-allowed; }
+
+.liquid-button:focus-visible,
+.liquid-input:focus-visible,
+.liquid-glass:focus-visible {
+  outline: 2px solid var(--liquid-focus);
+  outline-offset: 3px;
+}
+
+.liquid-input::placeholder { color: var(--liquid-placeholder); opacity: 1; }
+
+.liquid-content :focus-visible, .liquid-system > :focus-visible {
+  outline: 2px solid var(--liquid-focus-on-paper);
+  outline-offset: 3px;
+}
+
+/* 降级 / 可访问性偏好 */
+.liquid-system[data-liquid-transparency="reduce"] .liquid-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: var(--liquid-opaque);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-system .liquid-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--liquid-opaque);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-system .liquid-pressable { transition: none; }
+  .liquid-system .liquid-pressable:active { transform: none; }
+  .liquid-system .lg-dock__pill { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .liquid-system .liquid-glass {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .liquid-system .liquid-button:focus-visible,
+  .liquid-system .liquid-input:focus-visible { outline-color: Highlight; }
+}
+
+/* ==========================================================================
+   展示页（demo）专用样式
+   ========================================================================== */
+.lg-page {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--liquid-paper);
+}
+.lg-wrap {
+  width: min(430px, 100%);
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+.lg-head { margin-bottom: 20px; }
+.lg-head__kicker { color: var(--liquid-focus-on-paper); }
+.lg-head h1 {
+  margin: 10px 0 12px;
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.lg-head p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgb(32 41 41 / 78%);
+}
+.lg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.lg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid rgb(85 123 121 / 28%);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--liquid-focus-on-paper);
+  background: rgb(255 255 255 / 46%);
+}
+.lg-chip[data-ok="false"] { color: #8a4b2a; border-color: rgb(138 75 42 / 30%); }
+.lg-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* 场景 */
+.lg-scene {
+  height: 604px;
+  margin: 0 auto;
+  padding: 0;
+}
+.lg-item { position: absolute; z-index: 2; }
+
+.lg-search {
+  top: 18px; left: 16px; right: 16px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 24px;
+}
+.lg-search svg { flex: none; }
+.lg-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.lg-search input::placeholder { color: var(--liquid-placeholder); opacity: 1; }
+.lg-search:focus-within { outline: 2px solid var(--liquid-focus); outline-offset: 2px; }
+
+.lg-clearbtn {
+  top: 82px; left: 16px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lg-menu {
+  top: 80px; right: 16px;
+  width: 168px;
+  padding: 6px;
+  border-radius: 24px;
+}
+.lg-menu__row {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 18px;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background var(--liquid-press) ease;
+}
+.lg-menu__row + .lg-menu__row { margin-top: 0; }
+.lg-menu__row:hover { background: rgb(255 255 255 / 8%); }
+.lg-menu__row[aria-checked="true"] {
+  background: rgb(199 228 229 / 16%);
+  box-shadow: inset 0 1px 0 var(--liquid-glint);
+  font-weight: 500;
+}
+
+.lg-play {
+  top: 228px; left: 50%;
+  width: 92px; height: 92px;
+  margin-left: -46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 底部悬浮导航 */
+.lg-dock {
+  left: 16px; right: 16px; bottom: 22px;
+  height: 64px;
+  padding: 6px;
+  border-radius: 32px;
+  gap: 0;
+  display: flex;
+  align-items: stretch;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lg-dock__pill {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: var(--liquid-selection);
+  box-shadow: inset 0 1px 0 var(--liquid-glint);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform var(--liquid-release), width var(--liquid-release);
+  will-change: transform, width;
+}
+.lg-dock.is-dragging .lg-dock__pill { transition: none; }
+.lg-dock .liquid-button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-block-size: 44px;
+  height: 100%;
+  padding: 0;
+  border-radius: 26px;
+  color: rgb(255 255 255 / 74%);
+  font-size: 14px;
+  font-weight: 400;
+}
+.lg-dock .liquid-button[aria-selected="true"] { color: #fff; font-weight: 500; }
+.lg-dock .liquid-button:focus-visible { outline-offset: -3px; }
+
+.lg-scene__caption {
+  position: absolute;
+  left: 16px;
+  bottom: 98px;
+  z-index: 2;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgb(213 224 224 / 72%);
+  pointer-events: none;
+}
+
+/* 控制面板 */
+.lg-panel {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #d9e0db;
+  border-radius: 20px;
+  background: #fff;
+}
+.lg-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lg-panel__row + .lg-panel__row { margin-top: 14px; }
+.lg-panel label, .lg-panel__label {
+  flex: none;
+  width: 64px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--liquid-muted);
+}
+.lg-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e9ece7;
+}
+.lg-seg button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--liquid-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+.lg-seg button[aria-pressed="true"] {
+  background: #20343b;
+  color: #fff;
+  font-weight: 500;
+}
+.lg-seg button:focus-visible { outline: 2px solid var(--liquid-focus-on-paper); outline-offset: 2px; }
+.lg-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: #243f48;
+  height: 28px;
+}
+.lg-val {
+  flex: none;
+  width: 42px;
+  text-align: right;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--liquid-muted);
+}
+.lg-hint {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgb(32 41 41 / 8%);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--liquid-muted);
+  word-break: break-all;
+}
+
+/* 实色阅读卡 */
+.lg-card {
+  margin-top: 16px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fcfcfa;
+  box-shadow: 0 4px 16px rgb(19 37 41 / 6%);
+}
+.lg-card__label { margin: 0 0 12px; color: var(--liquid-focus-on-paper); font-size: 12px; font-weight: 500; letter-spacing: .04em; }
+.lg-card h2 { margin: 0 0 10px; font-size: 20px; line-height: 27px; font-weight: 500; }
+.lg-card p { margin: 0; font-size: 14px; line-height: 22px; color: rgb(32 41 41 / 78%); }
+.lg-card ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: lgstep; }
+.lg-card ol li {
+  counter-increment: lgstep;
+  position: relative;
+  padding: 10px 0 10px 34px;
+  border-top: 1px solid rgb(32 41 41 / 8%);
+  font-size: 13px;
+  line-height: 20px;
+  color: rgb(32 41 41 / 82%);
+}
+.lg-card ol li::before {
+  content: counter(lgstep, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--liquid-focus-on-paper);
+}
+.lg-card ol li b { color: var(--liquid-ink); font-weight: 600; }
+.lg-card__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(32 41 41 / 8%);
+  font-size: 12px;
+  color: var(--liquid-muted);
+}
+.lg-foot {
+  margin: 18px 4px 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgb(32 41 41 / 56%);
+}

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>融合 · 电脑端 · Fusion Desktop</title>
+<link rel="stylesheet" href="fusion.css">
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body class="dk">
+<div class="desk" id="desk">
+
+  <!-- 视效 · 环境层：桌面尺寸的鸿蒙极光 -->
+  <div class="scene" aria-hidden="true">
+    <span class="scene__blob b1"></span>
+    <span class="scene__blob b2"></span>
+    <span class="scene__blob b3"></span>
+    <span class="scene__blob b4"></span>
+    <span class="scene__horizon"></span>
+    <span class="scene__grid"></span>
+    <span class="scene__ghost">DEEP WORK</span>
+    <span class="scene__line"></span>
+  </div>
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="d-top">
+    <a class="d-brand" href="index.html" aria-label="Fusion · 返回手机端样板">
+      <span class="d-mark" aria-hidden="true"><i></i></span>
+      <span><b>FOCUS</b><small>FUSION · DESKTOP</small></span>
+    </a>
+
+    <!-- 操作层：清透玻璃命令条 -->
+    <label class="glass cmd" id="cmd" data-lg-band="16" data-lg-strength="0.85">
+      <svg width="18" height="18" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="search" id="cmdInput" placeholder="搜索专注记录、任务或命令…" aria-label="搜索专注记录、任务或命令" autocomplete="off">
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </label>
+
+    <!-- 操作层：玻璃操作簇 -->
+    <div class="d-right">
+      <button class="glass press d-demo" id="dkDemo" type="button" aria-pressed="false" data-lg-band="14">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4c0 .5.6.9 1.1.6l6.6-4.2c.4-.3.4-.9 0-1.2L4.1 1.2C3.6.9 3 1.3 3 1.8Z"/></svg>
+        <span id="dkDemoLabel">自动演示</span>
+      </button>
+      <button class="glass press icon-btn d-bell" id="bell" type="button" aria-label="通知" data-lg-band="14">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 1 1 12 0c0 4 1.6 5.4 2 6H4c.4-.6 2-2 2-6Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
+      </button>
+      <div class="glass user" id="user" data-lg-band="14">
+        <span class="user__av" aria-hidden="true">林</span>
+        <span>林 · 专注中</span>
+        <i class="user__dot" aria-hidden="true"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 主体 ================= -->
+  <div class="d-body">
+
+    <!-- 操作层：玻璃竖向导航 -->
+    <nav class="glass rail" id="rail" role="tablist" aria-label="主导航" aria-orientation="vertical" data-lg-band="16">
+      <span class="rail__pill" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" aria-current="page" data-label="今日">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <span>今日</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-label="专注">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.2v3.8l2.6 1.6M9.5 2.8h5M12 2.8v2.7"/></svg>
+        <span>专注</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-label="数据">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M11 20V6M17 20v-10"/><path d="M2.8 20h18.4"/></svg>
+        <span>数据</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-label="我的">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.7-3.4 4.1-5 7.2-5s5.5 1.6 7.2 5"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <!-- 内容区 -->
+    <main class="d-main" id="dMain">
+      <div class="d-hero">
+        <p class="d-hero__date">12月22日 · 周二 · 冬至</p>
+        <h1>下午好，林</h1>
+        <p>屏幕之外，还有一整个下午。</p>
+      </div>
+
+      <div class="d-grid">
+
+        <!-- 内容层：实色纸面 · 主卡 -->
+        <section class="panel panel--main" id="cardMain" aria-label="专注概览">
+          <div class="p-head">
+            <span class="p-label" id="mainLabel">今日专注</span>
+            <button class="glass chip press" id="chip" type="button" data-lg-band="9" data-lg-autotone data-liquid-tone="light">详情 ›</button>
+          </div>
+          <div class="p-stat">
+            <span class="p-num" id="mainNum">2:40</span>
+            <span class="p-unit" id="mainUnit">小时 : 分钟 · 今日累计</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="mainBar"></span></div>
+
+          <ul class="rows">
+            <li class="row">
+              <span class="row__ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 4.2c1.8-.8 3.6-.8 5.5 0v7.4c-1.9-.8-3.7-.8-5.5 0zM13.5 4.2c-1.8-.8-3.6-.8-5.5 0v7.4c1.9-.8 3.7-.8 5.5 0z"/></svg></span>
+              <span class="row__t">阅读 · 深度工作</span>
+              <span class="row__m">50 分钟</span>
+            </li>
+            <li class="row">
+              <span class="row__ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 2.8l2 2-6.6 6.6-2.4.4.4-2.4zM9.8 4.2l2 2"/></svg></span>
+              <span class="row__t">写作 · 周报</span>
+              <span class="row__m">35 分钟</span>
+            </li>
+            <li class="row">
+              <span class="row__ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="4.2" r="1.9"/><path d="M3 12.8c1.4-2.2 3-3.3 5-3.3s3.6 1.1 5 3.3"/></svg></span>
+              <span class="row__t">冥想 · 呼吸</span>
+              <span class="row__m">15 分钟</span>
+            </li>
+          </ul>
+
+          <div class="p-mini">
+            <div><b>4</b><span>完成番茄</span></div>
+            <div><b>50′</b><span>最长专注</span></div>
+            <div><b>1</b><span>中断次数</span></div>
+          </div>
+
+          <div class="d-actions">
+            <button class="btn-primary" id="goBtn" type="button" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
+              <span id="goLabel">开始专注</span>
+            </button>
+            <button class="btn-ghost" id="logBtn" type="button">查看本周记录</button>
+          </div>
+        </section>
+
+        <!-- 内容层：实色纸面 · 趋势卡 -->
+        <section class="panel panel--trend" id="cardTrend" aria-label="本周趋势">
+          <div class="p-head">
+            <span class="p-label">本周趋势</span>
+            <span class="p-note">12/16 – 12/22</span>
+          </div>
+          <div class="p-delta" style="margin-top:8px">
+            <b>14.5h</b>
+            <span class="p-trend">↑ 12% 较上周</span>
+          </div>
+          <svg class="chart" viewBox="0 0 300 126" role="img" aria-label="本周每日专注时长柱状图，周日最高">
+            <rect class="bar" x="8" y="60" width="24" height="38" rx="8"/>
+            <rect class="bar" x="50" y="44" width="24" height="54" rx="8"/>
+            <rect class="bar" x="92" y="68" width="24" height="30" rx="8"/>
+            <rect class="bar" x="134" y="32" width="24" height="66" rx="8"/>
+            <rect class="bar" x="176" y="50" width="24" height="48" rx="8"/>
+            <rect class="bar" x="218" y="56" width="24" height="42" rx="8"/>
+            <rect class="bar bar--on" x="260" y="36" width="24" height="62" rx="8"/>
+            <text class="lbl" x="20" y="114" text-anchor="middle">一</text>
+            <text class="lbl" x="62" y="114" text-anchor="middle">二</text>
+            <text class="lbl" x="104" y="114" text-anchor="middle">三</text>
+            <text class="lbl" x="146" y="114" text-anchor="middle">四</text>
+            <text class="lbl" x="188" y="114" text-anchor="middle">五</text>
+            <text class="lbl" x="230" y="114" text-anchor="middle">六</text>
+            <text class="val" x="272" y="26" text-anchor="middle">2.8h</text>
+            <text class="lbl" x="272" y="114" text-anchor="middle" style="fill:#0a59f7;font-weight:700">日</text>
+          </svg>
+        </section>
+
+        <!-- 内容层：实色纸面 · 任务卡（右键出玻璃菜单） -->
+        <section class="panel panel--tasks" id="cardTasks" aria-label="今日清单">
+          <div class="p-head">
+            <span class="p-label">今日清单</span>
+            <span class="p-note" id="taskNote">3 项 · 右键试试</span>
+          </div>
+          <ul class="tasks" id="tasks">
+            <li class="task" data-title="写周报">
+              <span class="task__dot" aria-hidden="true"></span>
+              <span class="task__t">写周报 · 汇总本周专注数据</span>
+              <span class="task__tag">重点</span>
+              <span class="task__m">45 分钟</span>
+            </li>
+            <li class="task" data-title="回复设计评审意见">
+              <span class="task__dot" aria-hidden="true"></span>
+              <span class="task__t">回复设计评审意见</span>
+              <span class="task__tag">重点</span>
+              <span class="task__m">25 分钟</span>
+            </li>
+            <li class="task" data-title="整理安全培训笔记">
+              <span class="task__dot" aria-hidden="true"></span>
+              <span class="task__t">整理安全培训笔记</span>
+              <span class="task__tag">重点</span>
+              <span class="task__m">30 分钟</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="d-foot">
+        <a href="index.html">← 手机端样板</a>
+        <a href="workbench.html">功能版工作台 →</a>
+        <a href="components.html">组件库 →</a>
+        <span>悬停玻璃看追光　右键任务看菜单　<kbd>Ctrl</kbd> + <kbd>K</kbd> 命令条　<kbd>↑</kbd><kbd>↓</kbd> 走侧栏　<kbd>Esc</kbd> 关菜单</span>
+      </p>
+    </main>
+  </div>
+
+  <!-- 操作层：上下文菜单（玻璃，压在纸面上自动 overLight） -->
+  <div class="ctx glass" id="ctx" role="menu" aria-label="任务操作" tabindex="-1" data-lg-band="12" data-lg-autotone data-liquid-tone="dark">
+    <button class="ctx__item ctx__item--accent" type="button" role="menuitem" data-act="start"><span>开始这项专注</span><em>↵</em></button>
+    <button class="ctx__item" type="button" role="menuitem" data-act="pin"><span>标为今日重点</span><em>P</em></button>
+    <button class="ctx__item" type="button" role="menuitem" data-act="copy"><span>复制为周报</span><em>⌘C</em></button>
+    <div class="ctx__sep" role="separator"></div>
+    <button class="ctx__item" type="button" role="menuitem" data-act="move"><span>移到明天</span><em>⌘→</em></button>
+    <button class="ctx__item ctx__item--danger" type="button" role="menuitem" data-act="remove"><span>移除任务</span><em>⌫</em></button>
+  </div>
+
+  <!-- 操作层：回执 Toast -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite" data-lg-band="12" data-lg-autotone data-liquid-tone="dark">
+    <span class="toast__ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span id="toastText">已开始专注 · 25:00</span>
+  </div>
+
+  <!-- 演示字幕 -->
+  <div class="dk-cap glass" id="dkCap" aria-live="polite" data-lg-band="12">
+    <b id="dkCapNo">·</b><span id="dkCapText">准备自动演示…</span>
+  </div>
+</div>
+
+<script src="liquid-glass-optics.js"></script>
+<script>/* 玻璃脚本若没加载到，兜一层空壳：组件照样可点、可键盘，只是没有折射 */
+window.LiquidGlass || (window.LiquidGlass = { supported: false, attach: function () { return { refresh: function () {} }; }, instance: function () { return { refresh: function () {} }; }, update: function () {}, destroy: function () {}, mountAll: function () { return []; } });</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var desk = $('#desk');
+  var panels = $$('.panel', desk);
+
+  /* ---------- 1. 挂载折射 ---------- */
+  $$('.glass', desk).forEach(function (el) {
+    var o = {};
+    if (el.dataset.lgBand) o.band = parseFloat(el.dataset.lgBand);
+    if (el.dataset.lgStrength) o.strength = parseFloat(el.dataset.lgStrength);
+    if (el.dataset.lgDispersion) o.dispersion = parseFloat(el.dataset.lgDispersion);
+    LiquidGlass.attach(el, o);
+  });
+
+  /* ---------- 2. overLight：玻璃压到纸面上自动转浅色 ---------- */
+  var autos = $$('[data-lg-autotone]', desk);
+  function syncTone() {
+    autos.forEach(function (g) {
+      var r = g.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var light = panels.some(function (p) {
+        var q = p.getBoundingClientRect();
+        return cx >= q.left && cx <= q.right && cy >= q.top && cy <= q.bottom;
+      });
+      g.setAttribute('data-liquid-tone', light ? 'light' : 'dark');
+    });
+  }
+
+  /* ---------- 3. 按压缩放 + 扫光 ---------- */
+  $$('.press', desk).forEach(function (el) {
+    el.addEventListener('pointerdown', function () {
+      el.classList.remove('is-glint');
+      void el.offsetWidth;
+      el.classList.add('is-glint');
+    });
+    el.addEventListener('animationend', function (e) {
+      if (e.animationName === 'glint') el.classList.remove('is-glint');
+    });
+  });
+
+  /* ---------- 4. Toast ---------- */
+  var toast = $('#toast'), toastText = $('#toastText'), toastTimer = 0;
+  function showToast(text) {
+    toastText.textContent = text;
+    toast.classList.add('is-on');
+    syncTone();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2400);
+  }
+
+  /* ---------- 5. 带命令条：Ctrl / ⌘ + K ---------- */
+  var cmdInput = $('#cmdInput');
+  window.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if ((e.metaKey || e.ctrlKey) && k === 'k') {
+      e.preventDefault();
+      cmdInput.focus();
+      cmdInput.select();
+    }
+  });
+  cmdInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { cmdInput.value = ''; cmdInput.blur(); }
+    if (e.key === 'Enter') {
+      var q = cmdInput.value.trim();
+      showToast(q ? '搜索「' + q + '」· 3 条结果' : '输入关键词开始搜索');
+      cmdInput.blur();
+    }
+  });
+
+  /* ---------- 6. 侧栏：选中片回弹 + 方向键 ---------- */
+  var rail = $('#rail'), pill = $('.rail__pill', rail);
+  var tabs = $$('[role="tab"]', rail);
+  var active = 0;
+  var TABS = [
+    { label: '今日专注', num: '2:40', unit: '小时 : 分钟 · 今日累计', p: 0.58 },
+    { label: '专注计时', num: '25:00', unit: '番茄钟 · 第 2 轮', p: 0.40 },
+    { label: '本周趋势', num: '14.5h', unit: '较上周 +12%', p: 0.82 },
+    { label: '我的目标', num: '6/8', unit: '本周达成天数', p: 0.75 }
+  ];
+  var cardMain = $('#cardMain'), cardTrend = $('#cardTrend');
+  var mainLabel = $('#mainLabel'), mainNum = $('#mainNum'), mainUnit = $('#mainUnit'), mainBar = $('#mainBar');
+
+  function applyTab(i) {
+    var d = TABS[i];
+    mainLabel.textContent = d.label;
+    mainNum.textContent = d.num;
+    mainUnit.textContent = d.unit;
+    mainBar.style.transform = 'scaleX(' + d.p + ')';
+    cardMain.classList.remove('is-swap');
+    cardTrend.classList.remove('is-swap');
+    void cardMain.offsetWidth;
+    cardMain.classList.add('is-swap');
+    cardTrend.classList.add('is-swap');
+  }
+  function placePill(animate) {
+    var item = tabs[active];
+    pill.style.transition = animate === false ? 'none' : '';
+    pill.style.transform = 'translateY(' + (item.offsetTop - 8) + 'px)';
+    if (animate === false) { void pill.offsetWidth; pill.style.transition = ''; }
+  }
+  function select(index, opts) {
+    opts = opts || {};
+    active = Math.max(0, Math.min(tabs.length - 1, index));
+    tabs.forEach(function (t, i) {
+      var on = i === active;
+      t.setAttribute('aria-selected', String(on));
+      if (on) { t.setAttribute('aria-current', 'page'); t.removeAttribute('tabindex'); }
+      else { t.removeAttribute('aria-current'); t.setAttribute('tabindex', '-1'); }
+    });
+    placePill(opts.animate);
+    if (opts.focus) tabs[active].focus();
+    if (opts.content !== false) applyTab(active);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, { animate: true }); });
+  });
+  rail.addEventListener('keydown', function (e) {
+    var idx = tabs.indexOf(document.activeElement);
+    if (idx < 0) return;
+    var next = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = Math.min(tabs.length - 1, idx + 1);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(idx, { animate: true }); return; }
+    if (next != null) { e.preventDefault(); select(next, { animate: true, focus: true }); }
+  });
+
+  /* ---------- 7. 主操作 / 次要操作 / chip / 通知 ---------- */
+  var goBtn = $('#goBtn'), goLabel = $('#goLabel'), focusing = false;
+  function setFocus(on, silent) {
+    focusing = !!on;
+    goBtn.setAttribute('aria-pressed', String(focusing));
+    goLabel.textContent = focusing ? '专注中 · 25:00' : '开始专注';
+    if (!silent) showToast(focusing ? '已开始专注 · 25:00' : '已结束专注 · 记录已保存');
+  }
+  goBtn.addEventListener('click', function () { setFocus(!focusing); });
+  $('#logBtn').addEventListener('click', function () { showToast('已打开本周专注记录'); });
+  $('#chip').addEventListener('click', function () { showToast('今日专注 2:40 · 完成 58%'); });
+  $('#bell').addEventListener('click', function () { showToast('没有新通知 · 本周已专注 14.5 小时'); });
+
+  /* ---------- 8. 玻璃右键菜单（压在纸面上 → overLight 浅色） ---------- */
+  var ctx = $('#ctx'), ctxItems = $$('.ctx__item', ctx);
+  var ctxOpen = false, ctxRow = null, curIdx = 0;
+
+  function markCur() {
+    ctxItems.forEach(function (it, i) { it.classList.toggle('is-cur', i === curIdx); });
+  }
+  function openCtx(x, y, row) {
+    ctxRow = row;
+    var pinSpan = ctx.querySelector('[data-act="pin"] span');
+    pinSpan.textContent = row.classList.contains('is-pin') ? '取消今日重点' : '标为今日重点';
+    ctx.classList.add('is-open');
+    ctx.style.left = '0px'; ctx.style.top = '0px';
+    var w = ctx.offsetWidth, h = ctx.offsetHeight;
+    var px = Math.max(10, Math.min(x, window.innerWidth - w - 10));
+    var py = Math.max(10, Math.min(y, window.innerHeight - h - 10));
+    ctx.style.left = px + 'px';
+    ctx.style.top = py + 'px';
+    curIdx = 0; markCur();
+    syncTone();
+    ctxOpen = true;
+    try { ctx.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeCtx() {
+    if (!ctxOpen) return;
+    ctxOpen = false;
+    ctx.classList.remove('is-open');
+    ctxItems.forEach(function (it) { it.classList.remove('is-cur'); });
+  }
+  function updateTaskNote() {
+    var n = $$('.task:not(.is-out)', $('#tasks')).length;
+    $('#taskNote').textContent = n + ' 项 · 右键试试';
+  }
+  function runAct(act) {
+    var row = ctxRow;
+    closeCtx();
+    if (!row) return;
+    var title = row.dataset.title;
+    if (act === 'start') {
+      setFocus(true, true);
+      select(1, { animate: true });
+      showToast('已开始「' + title + '」· 25:00');
+    } else if (act === 'pin') {
+      var on = !row.classList.contains('is-pin');
+      row.classList.toggle('is-pin', on);
+      showToast(on ? '已把「' + title + '」标为今日重点' : '已取消「' + title + '」的重点');
+    } else if (act === 'copy') {
+      showToast('已复制「' + title + '」为周报草稿');
+    } else if (act === 'move' || act === 'remove') {
+      var verb = act === 'move' ? '移到明天' : '移除';
+      row.classList.add('is-out');
+      setTimeout(function () { if (row.parentNode) row.parentNode.removeChild(row); updateTaskNote(); }, 280);
+      showToast(act === 'move' ? '已把「' + title + '」移到明天' : '已移除「' + title + '」');
+    }
+  }
+  $$('.task', desk).forEach(function (row) {
+    row.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      openCtx(e.clientX, e.clientY, row);
+    });
+  });
+  ctx.addEventListener('pointermove', function (e) {
+    var it = e.target.closest('.ctx__item');
+    if (!it) return;
+    var i = ctxItems.indexOf(it);
+    if (i >= 0 && i !== curIdx) { curIdx = i; markCur(); }
+  });
+  ctxItems.forEach(function (it) {
+    it.addEventListener('click', function () { runAct(it.dataset.act); });
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (ctxOpen && !ctx.contains(e.target)) closeCtx();
+  }, true);
+  window.addEventListener('keydown', function (e) {
+    if (!ctxOpen) return;
+    var k = e.key;
+    if (k === 'Escape') { e.preventDefault(); closeCtx(); return; }
+    if (k === 'ArrowDown') { e.preventDefault(); curIdx = (curIdx + 1) % ctxItems.length; markCur(); }
+    else if (k === 'ArrowUp') { e.preventDefault(); curIdx = (curIdx - 1 + ctxItems.length) % ctxItems.length; markCur(); }
+    else if (k === 'Home') { e.preventDefault(); curIdx = 0; markCur(); }
+    else if (k === 'End') { e.preventDefault(); curIdx = ctxItems.length - 1; markCur(); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); runAct(ctxItems[curIdx].dataset.act); }
+    else if (k === 'Tab') { closeCtx(); }
+  });
+  $('#dMain').addEventListener('scroll', function () { closeCtx(); }, { passive: true });
+
+  /* ---------- 9. 复位 ---------- */
+  var allTasks = $$('.task', desk);
+  function reset() {
+    closeCtx();
+    if (focusing) setFocus(false, true);
+    var ul = $('#tasks');
+    allTasks.forEach(function (row) {
+      row.classList.remove('is-out', 'is-pin');
+      ul.appendChild(row);
+    });
+    updateTaskNote();
+    cmdInput.value = '';
+    cmdInput.blur();
+    select(0, { animate: true, content: true });
+    clearTimeout(toastTimer);
+    toast.classList.remove('is-on');
+  }
+
+  /* ---------- 10. 布局同步 ---------- */
+  var raf = 0;
+  function relayout() {
+    placePill(false);
+    syncTone();
+    closeCtx();
+  }
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(relayout);
+  });
+  select(0, { animate: false, content: false });
+  requestAnimationFrame(function () { placePill(false); syncTone(); });
+  window.addEventListener('load', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+  /* ---------- 11. 给演示导演用的接口（行为仍在本页） ---------- */
+  window.DK = {
+    select: select,
+    setFocus: setFocus,
+    showToast: showToast,
+    closeCtx: closeCtx,
+    reset: reset,
+    isFocusing: function () { return focusing; }
+  };
+})();
+</script>
+<script src="desktop-demo.js"></script>
+</body>
+</html>

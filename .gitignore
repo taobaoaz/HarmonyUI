@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
+
+# 自测截图与无头浏览器临时配置
+fusion/shots/

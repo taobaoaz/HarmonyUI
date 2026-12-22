@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Theme · 主题色层
+   --------------------------------------------------------------------------
+   组件是组件，主题色是主题色：
+     · components.css 只写结构与状态，颜色一律走 --t-* / --f-* 语义 token；
+     · 本文件只做一件事：给 token 赋值。换主题 = 换 body[data-theme]，
+       组件本身的 HTML / CSS / JS 一行都不用改。
+     · 纸面（内容层）永远是同一张纸 #f3f2ed，主题只染两处：
+       环境层（极光、地平线、暗场舞台）与品牌色（主按钮、选中、进度、焦点…）。
+   ========================================================================== */
+
+/* ---------- 语义色：与主题无关，六套主题共用 ---------- */
+body.cp {
+  --t-ok: #2ba36b;            --t-ok-rgb: 43 163 107;
+  --t-ok-bright: #64bb5c;     --t-ok-bright-rgb: 100 187 92;
+  --t-ok-ink: #2b7a36;
+  --t-ok-deep: #1b7a4d;
+  --t-ok-soft: #7ddc9a;
+  --t-warn: #ed6f21;          --t-warn-rgb: 237 111 33;
+  --t-warn-bright: #f3a15c;
+  --t-warn-deep: #c84e12;
+  --t-warn-ink: #a84a0f;
+  --t-warn-soft: #ffc08a;
+  --t-danger: #e84026;        --t-danger-rgb: 232 64 38;
+  --t-danger-press: #d6371f;
+  --t-danger-press2: #b92e19;
+  --t-danger-ink: #b2341f;
+  --t-danger-deep: #8f2a1c;
+  --t-danger-soft: #ff9d8f;
+  --t-danger-soft2: #ffb4a6;
+
+  /* ---------- 派生色：从主题的 --t-brand 现算，不用每个主题手写 ---------- */
+  --t-brand-weak: color-mix(in srgb, var(--t-brand) 11%, #fff);
+  --t-brand-tint-1: color-mix(in srgb, var(--t-brand) 22%, #fff);
+  --t-brand-tint-2: color-mix(in srgb, var(--t-brand) 45%, #fff);
+  --t-brand-tint-3: color-mix(in srgb, var(--t-brand) 72%, #fff);
+  --t-brand-light: color-mix(in srgb, var(--t-brand) 48%, #fff);
+  --t-brand-ink: color-mix(in srgb, var(--t-brand) 80%, #06122b);
+  --t-brand-deep: color-mix(in srgb, var(--t-brand) 46%, #06122b);
+  --t-brand-strong: color-mix(in srgb, var(--t-brand) 74%, #06122b);
+
+  /* fusion.css 里的旧 token 也指到主题层，组件里 var(--f-brand) 的写法自动跟随 */
+  --f-brand: var(--t-brand);
+  --f-brand-press: var(--t-brand-strong);
+  --f-brand-weak: var(--t-brand-weak);
+  --f-danger: var(--t-danger);
+  --f-warning: var(--t-warn);
+}
+
+/* ---------- 主题 1 · 极光蓝 aurora（默认） ---------- */
+body.cp, body.cp[data-theme="aurora"] {
+  --t-brand: #0a59f7;        --t-brand-rgb: 10 89 247;
+  --t-brand-2: #2bc4d9;      --t-brand-2-rgb: 43 196 217;
+  --t-brand-3: #6d5cff;      --t-brand-3-rgb: 109 92 255;
+  --t-focus: #c7e4e5;        --t-focus-rgb: 199 228 229;
+  --t-focus-ink: #557b79;
+  --t-env-1: #16387a; --t-env-2: #0b1d40; --t-env-3: #081426;
+  --t-env-4: #12284a; --t-env-menu: #12233c;
+  --t-env-glow: #1b4dd1; --t-env-mid: #0a2f86; --t-env-deep: #071a4d;
+  --t-glass-rgb: 15 28 48;
+}
+
+/* ---------- 主题 2 · 潮汐青 tide ---------- */
+body.cp[data-theme="tide"] {
+  --t-brand: #0a7380;        --t-brand-rgb: 10 115 128;
+  --t-brand-2: #2bd4c4;      --t-brand-2-rgb: 43 212 196;
+  --t-brand-3: #3b9df8;      --t-brand-3-rgb: 59 157 248;
+  --t-focus: #bfe9e6;        --t-focus-rgb: 191 233 230;
+  --t-focus-ink: #3f7a78;
+  --t-env-1: #0e4a52; --t-env-2: #0a2b33; --t-env-3: #061a1f;
+  --t-env-4: #0b3038; --t-env-menu: #0d2a30;
+  --t-env-glow: #0e7f8c; --t-env-mid: #095860; --t-env-deep: #05353d;
+  --t-glass-rgb: 10 34 38;
+}
+
+/* ---------- 主题 3 · 暮紫 dusk ---------- */
+body.cp[data-theme="dusk"] {
+  --t-brand: #5b3fe0;        --t-brand-rgb: 91 63 224;
+  --t-brand-2: #b06dff;      --t-brand-2-rgb: 176 109 255;
+  --t-brand-3: #ff7ac8;      --t-brand-3-rgb: 255 122 200;
+  --t-focus: #d9d0ff;        --t-focus-rgb: 217 208 255;
+  --t-focus-ink: #5b4a8a;
+  --t-env-1: #3a2a78; --t-env-2: #1c1548; --t-env-3: #0d0a24;
+  --t-env-4: #1e1950; --t-env-menu: #1a1640;
+  --t-env-glow: #6a4bf0; --t-env-mid: #33248f; --t-env-deep: #241a6b;
+  --t-glass-rgb: 24 18 52;
+}
+
+/* ---------- 主题 4 · 松绿 pine ---------- */
+body.cp[data-theme="pine"] {
+  --t-brand: #0e7350;        --t-brand-rgb: 14 115 80;
+  --t-brand-2: #6fd08c;      --t-brand-2-rgb: 111 208 140;
+  --t-brand-3: #2bb8a8;      --t-brand-3-rgb: 43 184 168;
+  --t-focus: #c7e8d4;        --t-focus-rgb: 199 232 212;
+  --t-focus-ink: #44795f;
+  --t-env-1: #114438; --t-env-2: #0b2a24; --t-env-3: #061713;
+  --t-env-4: #0c332c; --t-env-menu: #0d2e27;
+  --t-env-glow: #15875e; --t-env-mid: #0a5a3f; --t-env-deep: #083f2e;
+  --t-glass-rgb: 11 32 27;
+}
+
+/* ---------- 主题 5 · 琥珀 amber ---------- */
+body.cp[data-theme="amber"] {
+  --t-brand: #a8500a;        --t-brand-rgb: 168 80 10;
+  --t-brand-2: #ffb45c;      --t-brand-2-rgb: 255 180 92;
+  --t-brand-3: #f08c4b;      --t-brand-3-rgb: 240 140 75;
+  --t-focus: #ffe0bd;        --t-focus-rgb: 255 224 189;
+  --t-focus-ink: #7d5636;
+  --t-env-1: #5a2f14; --t-env-2: #2e190c; --t-env-3: #180c06;
+  --t-env-4: #3a2010; --t-env-menu: #33200f;
+  --t-env-glow: #c26a1c; --t-env-mid: #7a3a0d; --t-env-deep: #4a2109;
+  --t-glass-rgb: 38 22 12;
+}
+
+/* ---------- 主题 6 · 玫红 rose ---------- */
+body.cp[data-theme="rose"] {
+  --t-brand: #c02659;        --t-brand-rgb: 192 38 89;
+  --t-brand-2: #ff8fa8;      --t-brand-2-rgb: 255 143 168;
+  --t-brand-3: #ff7a59;      --t-brand-3-rgb: 255 122 89;
+  --t-focus: #ffd3de;        --t-focus-rgb: 255 211 222;
+  --t-focus-ink: #86445b;
+  --t-env-1: #571a3c; --t-env-2: #2c0f22; --t-env-3: #170712;
+  --t-env-4: #3b152b; --t-env-menu: #341426;
+  --t-env-glow: #d43a72; --t-env-mid: #8a1c46; --t-env-deep: #4a1030;
+  --t-glass-rgb: 36 14 26;
+}
+
+/* ==========================================================================
+   外壳随主题：只改颜色，不改布局
+   （desktop.css 里的环境层与品牌标识是字面色，这里用更高的选择器权重指到 token）
+   ========================================================================== */
+body.cp { background: var(--t-env-3); }
+body.cp .scene { background: radial-gradient(92% 74% at 86% -12%, var(--t-env-1) 0%, var(--t-env-2) 46%, var(--t-env-3) 100%); }
+body.cp .scene__blob.b1 { background: radial-gradient(circle at 35% 35%, rgb(var(--t-brand-2-rgb) / 95%), rgb(var(--t-brand-rgb) / 55%) 46%, transparent 72%); }
+body.cp .scene__blob.b2 { background: radial-gradient(circle at 50% 40%, rgb(var(--t-brand-3-rgb) / 88%), rgb(var(--t-brand-rgb) / 40%) 50%, transparent 72%); }
+body.cp .scene__blob.b3 { background: radial-gradient(circle at 50% 50%, rgb(var(--t-ok-bright-rgb) / 62%), rgb(var(--t-brand-2-rgb) / 40%) 46%, transparent 72%); }
+body.cp .scene__blob.b4 { background: radial-gradient(circle at 50% 50%, rgb(var(--t-brand-rgb) / 95%), rgb(var(--t-brand-2-rgb) / 35%) 55%, transparent 76%); }
+body.cp .scene__horizon {
+  background:
+    radial-gradient(36% 100% at 50% 100%, rgb(var(--t-brand-2-rgb) / 58%) 0%, rgb(var(--t-brand-rgb) / 28%) 46%, transparent 74%),
+    radial-gradient(26% 80% at 84% 100%, rgb(var(--t-brand-3-rgb) / 56%) 0%, transparent 72%),
+    radial-gradient(22% 70% at 10% 100%, rgb(var(--t-brand-2-rgb) / 44%) 0%, transparent 72%);
+}
+body.cp .d-mark { background: linear-gradient(135deg, var(--t-brand-2) 0%, var(--t-brand) 52%, var(--t-brand-3) 100%); box-shadow: 0 10px 20px -8px rgb(var(--t-brand-rgb) / 85%), inset 0 1px 0 rgb(255 255 255 / 45%); }
+body.cp .d-mark i { box-shadow: inset 0 0 0 2.5px var(--t-brand); }
+body.cp .rail__pill { box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(var(--t-brand-rgb) / 14%), 0 10px 20px -10px rgb(2 10 26 / 62%), 0 0 24px -6px rgb(var(--t-brand-2-rgb) / 55%); }
+body.cp .rail [role="tab"][aria-selected="true"] { color: var(--t-brand-deep); }
+body.cp .rail [role="tab"]:focus-visible { outline-color: var(--t-focus); }
+body.cp .d-foot a { color: var(--t-focus); border-bottom-color: rgb(var(--t-focus-rgb) / 40%); }
+body.cp .d-foot a:hover { border-bottom-color: var(--t-focus); }
+body.cp .btn-ghost:focus-visible, body.cp .btn-link:focus-visible { outline-color: var(--t-focus-ink); }
+body.cp .cmd:focus-within { border-color: rgb(var(--t-focus-rgb) / 78%); box-shadow: inset 0 1px 0 var(--g-glow), 0 0 0 2px rgb(var(--t-focus-rgb) / 82%); }
+body.cp .cmd:focus-within kbd { border-color: rgb(var(--t-focus-rgb) / 50%); color: var(--t-focus); }
+body.cp .glass:focus-visible { box-shadow: inset 0 1px 0 var(--g-glow), 0 0 0 2px var(--t-focus); }
+body.cp .glass.gbtn--tinted { --g-fill: rgb(var(--t-brand-rgb) / 58%); --g-opaque: var(--t-brand-strong); }
+body.cp .glass.gbtn--danger { --g-fill: rgb(var(--t-danger-rgb) / 48%); --g-opaque: var(--t-danger-deep); }
+body.cp .toast { --g-opaque: var(--t-env-menu); }
+body.cp .cp-stage--dark { background: radial-gradient(120% 150% at 88% -10%, var(--t-env-1) 0%, var(--t-env-2) 52%, var(--t-env-3) 100%); }
+
+/* 主题切换时，环境与纸面文字做了 260ms 过渡；玻璃的折射层不动 */
+body.cp .scene, body.cp .scene__blob, body.cp .scene__horizon { transition: background 380ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  body.cp .scene, body.cp .scene__blob, body.cp .scene__horizon { transition: none; }
+}
+
+/* 由 fusion.css 字面量写死的品牌阴影 / 焦点环，同样指到 token */
+body.cp .btn-primary { box-shadow: 0 12px 22px -14px rgb(var(--t-brand-rgb) / 80%), inset 0 1px 0 rgb(255 255 255 / 22%); }
+body.cp .btn-primary:focus-visible { box-shadow: 0 0 0 2px var(--f-paper), 0 0 0 4px var(--t-focus-ink); }
+body.cp .d-brand { color: #fff; }

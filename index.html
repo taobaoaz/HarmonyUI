@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HarmonyUI Pro 1.0 · 跨端组件库 · 沉浸光感</title>
+<link rel="stylesheet" href="harmony-ui.css">
+<link rel="stylesheet" href="harmony-pro.css">
+<link rel="stylesheet" href="harmony-light.css">
+<link rel="stylesheet" href="harmony-os.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--hui-font); color: var(--hui-fg); background: transparent; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 120px; }
+  .hero { padding: 26px 0 8px; }
+  .hero h1 { margin: 10px 0 8px; font-size: clamp(34px, 6vw, 54px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+  .hero h1 span { color: var(--hui-primary); }
+  .hero p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--hui-fg-2); max-width: 640px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--hui-primary); background: var(--hui-primary-weak); }
+  .toc { position: sticky; top: 0; z-index: 60; margin: 22px 0 0; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px; border-radius: 18px; }
+  .toc a { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--hui-fg-2); text-decoration: none; transition: 0.15s; }
+  .toc a:hover { background: var(--hui-primary-weak); color: var(--hui-primary); }
+  .sec { margin-top: 52px; scroll-margin-top: 70px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .sec-head h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .sec-head small { font-size: 12px; color: var(--hui-fg-3); }
+  .sec-desc { margin: 0 0 18px; font-size: 13px; color: var(--hui-fg-2); line-height: 1.6; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { padding: 18px; border-radius: 18px; }
+  .card h4 { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--hui-fg-2); letter-spacing: 0.02em; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .label { font-size: 12px; color: var(--hui-fg-3); margin: 14px 0 8px; }
+  .label:first-child { margin-top: 0; }
+  .swatch { display: grid; grid-template-columns: repeat(10, 1fr); border-radius: 10px; overflow: hidden; height: 34px; }
+  .swatch i { display: block; }
+  .full { grid-column: 1 / -1; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--hui-line); font-size: 12px; color: var(--hui-fg-3); line-height: 1.8; }
+  code { font-family: ui-monospace, Consolas, monospace; }
+
+  /* ============ HarmonyOS 实机样机 ============ */
+  .showcase { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: center; margin-top: 26px; }
+  @media (max-width: 820px) { .showcase { grid-template-columns: 1fr; justify-items: center; } }
+  .phone { width: 340px; height: 716px; border-radius: 48px; background: #1a1b1e; padding: 10px; box-sizing: border-box;
+           box-shadow: 0 30px 60px -18px rgba(24, 36, 49, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.35); position: relative; }
+  .phone__screen { width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: var(--hui-bg);
+                   position: relative; display: flex; flex-direction: column; }
+  .phone__status { display: flex; align-items: center; justify-content: space-between; padding: 16px 26px 4px; font-size: 13px; font-weight: 600; color: var(--hui-fg); }
+  .phone__status .st-icons { display: inline-flex; gap: 5px; align-items: center; color: var(--hui-fg); }
+  .phone__status .st-icons span { font-size: 15px; }
+  .phone__body { flex: 1; overflow: hidden; padding: 4px 16px 0; }
+  .phone__title { margin: 6px 6px 12px; font-size: 30px; font-weight: 700; letter-spacing: 0; color: var(--hui-fg); }
+  .phone__search { display: flex; align-items: center; gap: 6px; height: 38px; border-radius: 999px; background: rgba(24, 36, 49, 0.05); padding: 0 14px; color: var(--hui-fg-3); font-size: 14px; }
+  .phone__search .hui-icon { font-size: 16px; }
+  .pgroup { background: var(--hui-card); border-radius: 24px; margin-top: 12px; overflow: hidden; box-shadow: none; }
+  .prow { display: flex; align-items: center; gap: 12px; padding: 11px 14px; min-height: 54px; box-sizing: border-box; }
+  .prow + .prow { position: relative; }
+  .prow + .prow::before { content: ""; position: absolute; left: 58px; right: 0; top: 0; height: 1px; background: var(--hui-line); }
+  .pico { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #fff; flex: none; font-size: 19px; }
+  .pico--blue { background: #0a59f7; }
+  .pico--cyan { background: #2aa7e8; }
+  .pico--green { background: #52b95b; }
+  .pico--orange { background: #ed6f21; }
+  .pico--indigo { background: #5b6cf0; }
+  .pico--pink { background: #e85a7a; }
+  .prow__label { font-size: 15px; color: var(--hui-fg); flex: 1; min-width: 0; }
+  .prow__val { font-size: 13px; color: var(--hui-fg-3); }
+  .prow__arrow { color: rgba(24, 36, 49, 0.25); font-size: 15px; display: inline-flex; }
+  .paccount { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--hui-card); border-radius: 24px; margin-top: 14px; }
+  .paccount__ava { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #0a59f7, #6fd3ff); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; flex: none; }
+  .paccount__name { font-size: 15px; font-weight: 600; color: var(--hui-fg); }
+  .paccount__sub { font-size: 12px; color: var(--hui-fg-3); margin-top: 2px; }
+  .pdock { margin: auto 12px 12px; height: 60px; border-radius: 30px; display: flex; align-items: center; justify-content: space-around;
+           background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+           box-shadow: 0 6px 24px rgba(24, 36, 49, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.7); }
+  .pdock__item { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; color: var(--hui-fg-3); padding: 4px 14px; border-radius: 999px; }
+  .pdock__item .hui-icon { font-size: 22px; }
+  .pdock__item.is-active { color: var(--hui-primary); font-weight: 600; background: rgba(10, 89, 247, 0.08); }
+  .phone-note h3 { margin: 0 0 10px; font-size: 22px; font-weight: 700; letter-spacing: 0; }
+  .phone-note p { margin: 0 0 14px; font-size: 14px; line-height: 1.75; color: var(--hui-fg-2); max-width: 520px; }
+  .phone-note ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 520px; }
+  .phone-note li { font-size: 13px; color: var(--hui-fg-2); line-height: 1.5; padding-left: 18px; position: relative; }
+  .phone-note li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--hui-primary); }
+  .phone-note li b { color: var(--hui-fg); font-weight: 600; }
+
+</style>
+</head>
+<body>
+<div class="hui-aurora" aria-hidden="true">
+  <span class="hui-aurora__blob hui-aurora__blob--1"></span>
+  <span class="hui-aurora__blob hui-aurora__blob--2"></span>
+  <span class="hui-aurora__blob hui-aurora__blob--3"></span>
+  <span class="hui-aurora__blob hui-aurora__blob--4"></span>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><span data-hui-icon="sparkles" data-hui-size="14"></span> HarmonyUI 2.0 · HarmonyOS NEXT 规范 · 沉浸光感</span>
+    <h1>一套组件，<br><span>三种端、一层光。</span></h1>
+    <p>按 HarmonyOS NEXT 设计规范重做 Token：主色 #0A59F7、背景 #F1F3F5、文字 #182431，卡片 24 圆角、按钮全胶囊、浮层 32 圆角。55 类组件，三端可用，光感只留蓝青一系。</p>
+    <div class="toolbar">
+      <div class="hui-segment" id="themeSeg">
+        <button class="hui-segment__item is-active" data-value="light">浅色</button>
+        <button class="hui-segment__item" data-value="dark">深色</button>
+        <button class="hui-segment__item" data-value="auto">跟随系统</button>
+      </div>
+      <button class="hui-btn hui-btn--light hui-sheen hui-btn--sm" id="lightToggle" type="button"><span data-hui-icon="sparkles" data-hui-size="15"></span>沉浸光感：开</button>
+    </div>
+  </header>
+
+  <nav class="toc hui-glass">
+    <a href="#showcase">样机</a><a href="#basic">基础</a><a href="#layout">布局与数据</a><a href="#nav">导航</a><a href="#input">输入</a><a href="#display">数据展示</a><a href="#feedback">反馈</a><a href="#light">沉浸光感</a>
+  </nav>
+
+
+  <!-- ================= HarmonyOS 实机样机 ================= -->
+  <section class="sec" id="showcase" style="margin-top:36px">
+    <div class="showcase">
+      <div class="phone" aria-label="HarmonyOS 设置页面样机">
+        <div class="phone__screen">
+          <div class="phone__status">
+            <span>9:41</span>
+            <span class="st-icons"><span data-hui-icon="wifi" data-hui-size="15"></span><span data-hui-icon="battery" data-hui-size="15"></span></span>
+          </div>
+          <div class="phone__body">
+            <div class="phone__title">设置</div>
+            <div class="phone__search"><span data-hui-icon="search" data-hui-size="16"></span>搜索设置项</div>
+            <div class="paccount">
+              <span class="paccount__ava">张</span>
+              <div style="flex:1;min-width:0">
+                <div class="paccount__name">华为账号</div>
+                <div class="paccount__sub">已登录，云空间可用</div>
+              </div>
+              <span class="prow__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span>
+            </div>
+            <div class="pgroup">
+              <div class="prow"><span class="pico pico--blue"><span data-hui-icon="wifi" data-hui-size="19"></span></span><span class="prow__label">WLAN</span><span class="prow__val">已连接</span><span class="prow__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+              <div class="prow"><span class="pico pico--cyan"><span data-hui-icon="send" data-hui-size="18"></span></span><span class="prow__label">蓝牙</span><span class="prow__val">已开启</span><span class="prow__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+              <div class="prow"><span class="pico pico--green"><span data-hui-icon="grid" data-hui-size="18"></span></span><span class="prow__label">移动网络</span><span class="prow__val">5G</span><span class="prow__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+            </div>
+            <div class="pgroup">
+              <div class="prow"><span class="pico pico--orange"><span data-hui-icon="sun" data-hui-size="19"></span></span><span class="prow__label">显示和亮度</span><span class="prow__val">深色模式</span>
+                <label class="hui-switch"><input type="checkbox" checked><span class="hui-switch__track"></span></label></div>
+              <div class="prow"><span class="pico pico--indigo"><span data-hui-icon="bell" data-hui-size="18"></span></span><span class="prow__label">声音和振动</span><span class="prow__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+              <div class="prow"><span class="pico pico--pink"><span data-hui-icon="shield" data-hui-size="18"></span></span><span class="prow__label">隐私与安全</span><span class="prow__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+            </div>
+          </div>
+          <div class="pdock">
+            <span class="pdock__item is-active"><span data-hui-icon="home" data-hui-size="22"></span>首页</span>
+            <span class="pdock__item"><span data-hui-icon="sliders" data-hui-size="22"></span>服务</span>
+            <span class="pdock__item"><span data-hui-icon="user" data-hui-size="22"></span>我的</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-note">
+        <h3>按 HarmonyOS NEXT 的样子重做了一遍</h3>
+        <p>主色换回华为蓝 #0A59F7，底色 #F1F3F5，文字 #182431；卡片 24 圆角纯白无投影，按钮全胶囊 40 高，弹窗 32 圆角，开关 44×26。光感只留蓝青一系，去了紫和暖橙。</p>
+        <ul>
+          <li><b>色彩</b>　#0A59F7 / #0846C4 / #64BB5C / #ED6F21 / #E84026，品牌色阶 1–10 全部换成鸿蒙蓝</li>
+          <li><b>圆角</b>　组件 16、卡片 24、大卡 28、弹窗 32，全圆胶囊用于按钮与输入</li>
+          <li><b>文字</b>　#182431 主色，60% / 40% / 25% 三级灰，标题 700，按钮 500</li>
+          <li><b>分层</b>　去掉重阴影，卡片靠灰底区分；只有浮层、玻璃面才投影</li>
+          <li><b>光感</b>　极光底降饱和到 0.38，模糊 90px，只留蓝与青</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 基础 ================= -->
+  <section class="sec" id="basic">
+    <div class="sec-head"><h2>基础</h2><small>Button / Icon / Divider / Space / Typography / Link / Tag / Badge</small></div>
+    <p class="sec-desc">按钮 6 种主题 × 4 种尺寸 + 光感主题；标签 5 种语义色；20 个色阶色板。</p>
+    <div class="grid">
+      <div class="card hui-card hui-spot">
+        <h4>Button 按钮</h4>
+        <div class="label">主题</div>
+        <div class="row">
+          <button class="hui-btn hui-btn--primary" type="button">主要</button>
+          <button class="hui-btn hui-btn--secondary" type="button">次要</button>
+          <button class="hui-btn hui-btn--text" type="button">文字</button>
+          <button class="hui-btn hui-btn--danger" type="button">危险</button>
+          <button class="hui-btn hui-btn--danger-weak" type="button">危险弱</button>
+          <button class="hui-btn hui-btn--light" type="button">光感</button>
+          <button class="hui-btn hui-btn--glass" type="button">玻璃</button>
+        </div>
+        <div class="label">尺寸与形态</div>
+        <div class="row">
+          <button class="hui-btn hui-btn--primary hui-btn--sm" type="button">小号</button>
+          <button class="hui-btn hui-btn--primary" type="button">中号</button>
+          <button class="hui-btn hui-btn--primary hui-btn--lg" type="button">大号</button>
+          <button class="hui-btn hui-btn--primary hui-btn--circle" type="button" aria-label="添加"><span data-hui-icon="plus" data-hui-size="18"></span></button>
+          <button class="hui-btn hui-btn--secondary" type="button" disabled>禁用</button>
+          <button class="hui-btn hui-btn--primary" type="button" data-demo-loading>加载</button>
+        </div>
+        <div class="label">块级</div>
+        <button class="hui-btn hui-btn--primary hui-btn--block hui-sheen" type="button"><span data-hui-icon="check" data-hui-size="17"></span>确认提交</button>
+      </div>
+
+      <div class="card hui-card hui-spot">
+        <h4>Icon 图标（内置 48 个，线性 24 格）</h4>
+        <div class="row" style="gap:14px;color:var(--hui-fg-2)">
+          <span data-hui-icon="home" data-hui-size="22"></span><span data-hui-icon="search" data-hui-size="22"></span><span data-hui-icon="user" data-hui-size="22"></span><span data-hui-icon="calendar" data-hui-size="22"></span><span data-hui-icon="clock" data-hui-size="22"></span><span data-hui-icon="chart" data-hui-size="22"></span><span data-hui-icon="shield" data-hui-size="22"></span><span data-hui-icon="sparkles" data-hui-size="22"></span><span data-hui-icon="layers" data-hui-size="22"></span><span data-hui-icon="send" data-hui-size="22"></span><span data-hui-icon="moon" data-hui-size="22"></span><span data-hui-icon="sun" data-hui-size="22"></span><span data-hui-icon="download" data-hui-size="22"></span><span data-hui-icon="upload" data-hui-size="22"></span><span data-hui-icon="edit" data-hui-size="22"></span><span data-hui-icon="tag" data-hui-size="22"></span>
+        </div>
+        <div class="label">Tag / Badge / Link / Code</div>
+        <div class="row">
+          <span class="hui-tag">默认</span><span class="hui-tag hui-tag--primary">品牌</span><span class="hui-tag hui-tag--success">已完成</span><span class="hui-tag hui-tag--warning">进行中</span><span class="hui-tag hui-tag--danger">异常</span><span class="hui-tag hui-tag--neutral hui-tag--round">圆角</span><span class="hui-tag hui-tag--outline hui-tag--sm">描边</span>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <span class="hui-badge-wrap"><span class="hui-btn hui-btn--secondary hui-btn--sm" type="button">消息</span><span class="hui-badge hui-badge--float">12</span></span>
+          <span class="hui-badge-wrap"><span class="hui-btn hui-btn--secondary hui-btn--sm" type="button">提醒</span><span class="hui-badge hui-badge--float hui-badge--dot"></span></span>
+          <a class="hui-link" href="javascript:;">查看详情</a>
+          <span class="hui-link hui-link--muted">次要链接</span>
+          <code class="hui-code">HUI.toast('ok')</code>
+        </div>
+      </div>
+
+      <div class="card hui-card hui-spot">
+        <h4>Typography / Divider / Space</h4>
+        <p class="hui-h2" style="margin-bottom:6px">标题 24</p>
+        <p class="hui-text hui-text--secondary" style="margin-bottom:6px">正文 14，行高 1.65，次要色。HarmonyOS 字号阶梯：12 / 14 / 16 / 20 / 24 / 32。</p>
+        <p class="hui-text hui-text--placeholder">占位文字 rgba(0,0,0,.4)</p>
+        <div class="hui-divider"><span data-hui-icon="sparkles" data-hui-size="14"></span>带文字分割线</div>
+        <div class="hui-divider--plain"></div>
+        <div class="row"><span>左</span><span class="hui-divider--vertical"></span><span>中</span><span class="hui-divider--vertical"></span><span>右</span></div>
+        <div class="label">品牌色阶 brand-1…10</div>
+        <div class="swatch"><i style="background:var(--hui-brand-1)"></i><i style="background:var(--hui-brand-2)"></i><i style="background:var(--hui-brand-3)"></i><i style="background:var(--hui-brand-4)"></i><i style="background:var(--hui-brand-5)"></i><i style="background:var(--hui-brand-6)"></i><i style="background:var(--hui-brand-7)"></i><i style="background:var(--hui-brand-8)"></i><i style="background:var(--hui-brand-9)"></i><i style="background:var(--hui-brand-10)"></i></div>
+        <div class="label">中性色阶 gray-1…10</div>
+        <div class="swatch"><i style="background:var(--hui-gray-1)"></i><i style="background:var(--hui-gray-2)"></i><i style="background:var(--hui-gray-3)"></i><i style="background:var(--hui-gray-4)"></i><i style="background:var(--hui-gray-5)"></i><i style="background:var(--hui-gray-6)"></i><i style="background:var(--hui-gray-7)"></i><i style="background:var(--hui-gray-8)"></i><i style="background:var(--hui-gray-9)"></i><i style="background:var(--hui-gray-10)"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 布局与数据 ================= -->
+  <section class="sec" id="layout">
+    <div class="sec-head"><h2>布局与数据展示</h2><small>Card / Collapse / Descriptions / Statistic / Timeline / Table</small></div>
+    <div class="grid">
+      <div class="card hui-card">
+        <h4>Card 卡片</h4>
+        <div class="row" style="align-items:stretch">
+          <div class="hui-card hui-glass hui-spot" style="flex:1;min-width:150px;padding:14px">
+            <div class="hui-card__header"><div class="hui-card__title">玻璃卡片</div><span class="hui-card__extra">今日</span></div>
+            <p class="hui-card__desc">指针移到卡片上，高光会跟着走。</p>
+            <div class="hui-card__footer">底部说明</div>
+          </div>
+          <div class="hui-card hui-card--bordered hui-card--interactive" style="flex:1;min-width:150px;padding:14px">
+            <div class="hui-card__title">边框卡片</div>
+            <p class="hui-card__desc">悬停上浮。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Statistic 指标</h4>
+        <div class="row" style="align-items:stretch">
+          <div class="hui-stat" style="flex:1;min-width:140px">
+            <span class="hui-stat__label">炭黑日产量</span>
+            <span class="hui-stat__value">128.6<span class="hui-stat__suffix">t</span></span>
+            <span class="hui-stat__trend is-up">▲ 3.2% 环比</span>
+          </div>
+          <div class="hui-stat" style="flex:1;min-width:140px">
+            <span class="hui-stat__label">吨产品综合能耗</span>
+            <span class="hui-stat__value">1.84<span class="hui-stat__suffix">tce/t</span></span>
+            <span class="hui-stat__trend is-down">▼ 0.6%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Collapse 折叠面板</h4>
+        <div class="hui-collapse">
+          <div class="hui-collapse__item is-open">
+            <div class="hui-collapse__header">采集口径<span class="hui-collapse__arrow" data-hui-icon="chevron-right" data-hui-size="16"></span></div>
+            <div class="hui-collapse__body">遥测 5 秒一条，化验按批次入库，班次产能按日汇总。</div>
+          </div>
+          <div class="hui-collapse__item">
+            <div class="hui-collapse__header">数据保留<span class="hui-collapse__arrow" data-hui-icon="chevron-right" data-hui-size="16"></span></div>
+            <div class="hui-collapse__body">遥测保留 59 天，逐日有残缺，导出前需校验。</div>
+          </div>
+          <div class="hui-collapse__item">
+            <div class="hui-collapse__header">模型状态<span class="hui-collapse__arrow" data-hui-icon="chevron-right" data-hui-size="16"></span></div>
+            <div class="hui-collapse__body">未重训、未替换、未改生产代码。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Descriptions 描述列表</h4>
+        <div class="hui-descriptions" style="box-shadow:none;padding:0;background:transparent">
+          <div><div class="hui-descriptions__label">设备编号</div><div class="hui-descriptions__value">1# 生产线</div></div>
+          <div><div class="hui-descriptions__label">牌号</div><div class="hui-descriptions__value">N550</div></div>
+          <div><div class="hui-descriptions__label">吸碘值</div><div class="hui-descriptions__value">43.2 g/kg</div></div>
+          <div><div class="hui-descriptions__label">状态</div><div class="hui-descriptions__value"><span class="hui-tag hui-tag--success hui-tag--sm">运行</span></div></div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Timeline 时间线</h4>
+        <ol class="hui-timeline">
+          <li class="hui-timeline__item hui-timeline__item--success"><span class="hui-timeline__dot"></span><div class="hui-timeline__time">11-25 17:08</div><div class="hui-timeline__title">制度第 24 批回传</div><div class="hui-timeline__desc">112—118 号共 7 份修改完成。</div></li>
+          <li class="hui-timeline__item"><span class="hui-timeline__dot"></span><div class="hui-timeline__time">11-26 09:00</div><div class="hui-timeline__title">办公会台账更新</div></li>
+          <li class="hui-timeline__item hui-timeline__item--warning"><span class="hui-timeline__dot"></span><div class="hui-timeline__time">待定</div><div class="hui-timeline__title">取样路径确认</div></li>
+          <li class="hui-timeline__item hui-timeline__item--muted"><span class="hui-timeline__dot"></span><div class="hui-timeline__time">搁置</div><div class="hui-timeline__title">1# 线模型替换</div></li>
+        </ol>
+      </div>
+
+      <div class="card hui-card full">
+        <h4>Table 表格</h4>
+        <div class="hui-table-wrap">
+          <table class="hui-table">
+            <thead><tr><th>日期</th><th>班次</th><th>牌号</th><th class="hui-table__num">产量 t</th><th class="hui-table__num">吸油值</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>12-19</td><td>甲</td><td>N330</td><td class="hui-table__num">42.6</td><td class="hui-table__num">102</td><td><span class="hui-tag hui-tag--success hui-tag--sm">正常</span></td></tr>
+              <tr><td>12-19</td><td>乙</td><td>N550</td><td class="hui-table__num">40.1</td><td class="hui-table__num">121</td><td><span class="hui-tag hui-tag--success hui-tag--sm">正常</span></td></tr>
+              <tr><td>12-20</td><td>甲</td><td>N660</td><td class="hui-table__num">38.8</td><td class="hui-table__num">90</td><td><span class="hui-tag hui-tag--warning hui-tag--sm">待复核</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 导航 ================= -->
+  <section class="sec" id="nav">
+    <div class="sec-head"><h2>导航</h2><small>Tabs / Segment / Breadcrumb / Pagination / Steps / Dropdown / Menu / Navbar / Tabbar / BackTop</small></div>
+    <div class="grid">
+      <div class="card hui-card">
+        <h4>Tabs / Segment / Navbar</h4>
+        <div class="hui-tabs" data-hui-tabs="demo">
+          <button class="hui-tab is-active" data-hui-tab="#tabA" type="button">总览</button>
+          <button class="hui-tab" data-hui-tab="#tabB" type="button">明细</button>
+          <button class="hui-tab" data-hui-tab="#tabC" type="button">配置</button>
+        </div>
+        <div class="hui-tab-panel is-active" id="tabA">当前页签一：总览内容。</div>
+        <div class="hui-tab-panel" id="tabB">当前页签二：明细内容。</div>
+        <div class="hui-tab-panel" id="tabC">当前页签三：配置内容。</div>
+        <div class="label">Segment</div>
+        <div class="hui-segment"><button class="hui-segment__item is-active" data-value="day" type="button">日</button><button class="hui-segment__item" data-value="week" type="button">周</button><button class="hui-segment__item" data-value="month" type="button">月</button></div>
+        <div class="label">Navbar</div>
+        <div class="hui-navbar hui-card" style="padding:0;height:52px;border-radius:14px;overflow:hidden">
+          <button class="hui-navbar__btn" type="button" data-hui-icon="chevron-left"></button>
+          <span class="hui-navbar__title">生产经营部</span>
+          <span class="hui-navbar__spacer"></span>
+          <button class="hui-navbar__btn" type="button" data-hui-icon="more"></button>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Steps 步骤条</h4>
+        <ol class="hui-steps">
+          <li class="hui-step is-finish"><span class="hui-step__icon" data-hui-icon="check" data-hui-size="13"></span><div class="hui-step__body"><div class="hui-step__title">采集</div></div></li>
+          <li class="hui-step is-finish"><span class="hui-step__icon" data-hui-icon="check" data-hui-size="13"></span><div class="hui-step__body"><div class="hui-step__title">治理</div></div></li>
+          <li class="hui-step is-current"><span class="hui-step__icon">3</span><div class="hui-step__body"><div class="hui-step__title">影子验收</div><div class="hui-step__desc">只出表不改代码</div></div></li>
+          <li class="hui-step"><span class="hui-step__icon">4</span><div class="hui-step__body"><div class="hui-step__title">上线</div></div></li>
+          <li class="hui-step is-error"><span class="hui-step__icon">5</span><div class="hui-step__body"><div class="hui-step__title">1# 线</div><div class="hui-step__desc">搁置</div></div></li>
+        </ol>
+        <div class="label">Breadcrumb</div>
+        <div class="hui-breadcrumb"><a href="javascript:;">首页</a><span class="hui-breadcrumb__sep">/</span><a href="javascript:;">生产部</a><span class="hui-breadcrumb__sep">/</span><span class="hui-breadcrumb__current">模型看板</span></div>
+        <div class="label">Pagination</div>
+        <div class="hui-pagination">
+          <span class="hui-pagination__total">共 48 条</span>
+          <button class="hui-pager" type="button" disabled>‹</button>
+          <button class="hui-pager is-active" data-page="1" type="button">1</button>
+          <button class="hui-pager" data-page="2" type="button">2</button>
+          <button class="hui-pager" data-page="3" type="button">3</button>
+          <button class="hui-pager hui-pager--more" type="button">…</button>
+          <button class="hui-pager" data-page="8" type="button">8</button>
+          <button class="hui-pager" type="button">›</button>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Dropdown / Menu</h4>
+        <div class="row" style="align-items:flex-start">
+          <div class="hui-dropdown">
+            <button class="hui-btn hui-btn--secondary" type="button" data-hui-dropdown><span data-hui-icon="filter" data-hui-size="16"></span>筛选<span data-hui-icon="chevron-down" data-hui-size="14"></span></button>
+            <div class="hui-dropdown__menu">
+              <button class="hui-dropdown__item" type="button"><span data-hui-icon="tag"></span>按牌号</button>
+              <button class="hui-dropdown__item" type="button"><span data-hui-icon="calendar"></span>按月份</button>
+              <div class="hui-dropdown__divider"></div>
+              <button class="hui-dropdown__item hui-dropdown__item--danger" type="button"><span data-hui-icon="trash"></span>清空条件</button>
+            </div>
+          </div>
+          <nav class="hui-menu" style="min-width:170px">
+            <a class="hui-menu-item is-active" href="javascript:;"><span data-hui-icon="home" data-hui-size="17"></span>工作台</a>
+            <a class="hui-menu-item" href="javascript:;"><span data-hui-icon="chart" data-hui-size="17"></span>模型看板<span class="hui-menu-item__extra">3</span></a>
+            <a class="hui-menu-item" href="javascript:;"><span data-hui-icon="layers" data-hui-size="17"></span>计划台账</a>
+            <a class="hui-menu-item" href="javascript:;"><span data-hui-icon="sliders" data-hui-size="17"></span>系统设置</a>
+          </nav>
+        </div>
+        <div class="label">Tabbar（底部标签栏）</div>
+        <div class="hui-tabbar hui-card" style="border-radius:14px;overflow:hidden">
+          <button class="hui-tabbar__item is-active" type="button"><span data-hui-icon="home"></span>首页</button>
+          <button class="hui-tabbar__item" type="button"><span data-hui-icon="chart"></span>看板</button>
+          <button class="hui-tabbar__item" type="button"><span data-hui-icon="message"></span>消息</button>
+          <button class="hui-tabbar__item" type="button"><span data-hui-icon="user"></span>我的</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 输入 ================= -->
+  <section class="sec" id="input">
+    <div class="sec-head"><h2>输入</h2><small>Input / Textarea / Search / Select / InputNumber / Slider / Switch / Checkbox / Radio / Rate / Upload / Form</small></div>
+    <div class="grid">
+      <div class="card hui-card">
+        <h4>Input 家族</h4>
+        <div class="stack">
+          <label class="hui-input-wrap"><span class="hui-input-wrap__icon" data-hui-icon="user" data-hui-size="17"></span><input type="text" placeholder="账号"></label>
+          <label class="hui-input-wrap hui-input-wrap--sm"><span class="hui-input-wrap__prefix">¥</span><input type="number" placeholder="0.00"></label>
+          <label class="hui-input-wrap hui-input-wrap--error"><span class="hui-input-wrap__icon" data-hui-icon="lock" data-hui-size="17"></span><input type="password" value="error"></label>
+          <label class="hui-input-wrap hui-input-wrap--pill"><span class="hui-input-wrap__icon" data-hui-icon="search" data-hui-size="17"></span><input type="search" placeholder="搜索组件"></label>
+          <label class="hui-input-wrap hui-input-wrap--textarea"><textarea placeholder="多行输入…"></textarea></label>
+          <div class="row">
+            <label class="hui-input-wrap" style="flex:1"><input type="date"></label>
+            <select class="hui-select"><option>酒钢焦油</option><option>高温煤焦油</option><option>乙烯焦油</option></select>
+          </div>
+          <div class="row">
+            <div class="hui-stepper" data-min="0" data-max="99"><button type="button" data-hui-step="-1"><span data-hui-icon="minus" data-hui-size="15"></span></button><span class="hui-stepper__num">3</span><button type="button" data-hui-step="1"><span data-hui-icon="plus" data-hui-size="15"></span></button></div>
+            <input class="hui-slider" type="range" min="0" max="100" value="40" style="flex:1">
+          </div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>选择类</h4>
+        <div class="label">Switch</div>
+        <div class="row">
+          <label class="hui-switch"><input type="checkbox" checked><span class="hui-switch__track"></span></label>
+          <label class="hui-switch"><input type="checkbox"><span class="hui-switch__track"></span></label>
+          <label class="hui-switch"><input type="checkbox" disabled><span class="hui-switch__track"></span></label>
+        </div>
+        <div class="label">Checkbox</div>
+        <div class="hui-check-group">
+          <label class="hui-checkbox"><input type="checkbox" checked><span class="hui-checkbox__box"></span>遥测</label>
+          <label class="hui-checkbox"><input type="checkbox" checked><span class="hui-checkbox__box"></span>化验</label>
+          <label class="hui-checkbox"><input type="checkbox"><span class="hui-checkbox__box"></span>产能</label>
+          <label class="hui-checkbox"><input type="checkbox" disabled><span class="hui-checkbox__box"></span>水表</label>
+        </div>
+        <div class="label">Radio</div>
+        <div class="hui-radio-group">
+          <label class="hui-radio"><input type="radio" name="r1" checked><span class="hui-radio__dot"></span>甲班</label>
+          <label class="hui-radio"><input type="radio" name="r1"><span class="hui-radio__dot"></span>乙班</label>
+          <label class="hui-radio"><input type="radio" name="r1"><span class="hui-radio__dot"></span>丙班</label>
+        </div>
+        <div class="label">Rate</div>
+        <div class="row">
+          <div class="hui-rate" data-value="4" role="radiogroup" aria-label="评分"><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item" data-hui-icon="star"></span></div>
+          <div class="hui-rate hui-rate--readonly" data-value="3"><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item is-on" data-hui-icon="star"></span><span class="hui-rate__item" data-hui-icon="star"></span><span class="hui-rate__item" data-hui-icon="star"></span></div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Form 表单 / Upload 上传</h4>
+        <form class="hui-form" onsubmit="return false">
+          <div class="hui-form-item">
+            <label class="hui-form__label is-required">姓名</label>
+            <label class="hui-input-wrap"><input type="text" placeholder="请输入姓名"></label>
+            <div class="hui-form__help">用于智慧工厂平台人员导入。</div>
+          </div>
+          <div class="hui-form-item has-error">
+            <label class="hui-form__label is-required">手机号</label>
+            <label class="hui-input-wrap"><input type="tel" value="1380000"></label>
+            <div class="hui-form__error">手机号格式不正确</div>
+          </div>
+          <div class="hui-form-item">
+            <label class="hui-form__label">所属部门</label>
+            <select class="hui-select"><option>生产经营部</option><option>技术质量部</option><option>安全环保部</option></select>
+          </div>
+        </form>
+        <div class="label">Upload</div>
+        <div class="hui-upload">
+          <label class="hui-upload__trigger"><span data-hui-icon="upload"></span>点击或拖拽文件到此处上传</label>
+          <div class="hui-upload__list">
+            <div class="hui-upload__item"><span data-hui-icon="file" data-hui-size="16"></span><span class="name">平台人员导入表-180人.xlsx</span><span class="size">46 KB</span><button class="del" type="button" aria-label="删除"><span data-hui-icon="x" data-hui-size="15"></span></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 数据展示 ================= -->
+  <section class="sec" id="display">
+    <div class="sec-head"><h2>数据展示</h2><small>Avatar / List·Cell / Progress / Ring / Skeleton / Empty / Badge / Alert</small></div>
+    <div class="grid">
+      <div class="card hui-card">
+        <h4>Avatar / List</h4>
+        <div class="row" style="margin-bottom:12px">
+          <span class="hui-avatar hui-avatar--sm">王</span>
+          <span class="hui-avatar">李</span>
+          <span class="hui-avatar hui-avatar--lg hui-avatar--green">张</span>
+          <span class="hui-avatar hui-avatar--xl hui-avatar--blue">陈</span>
+          <span class="hui-avatar-group"><span class="hui-avatar hui-avatar--sm hui-avatar--orange">A</span><span class="hui-avatar hui-avatar--sm hui-avatar--purple">B</span><span class="hui-avatar hui-avatar--sm">C</span></span>
+        </div>
+        <div class="hui-list">
+          <div class="hui-cell"><span class="hui-cell__icon" data-hui-icon="shield" data-hui-size="18"></span><div class="hui-cell__body"><div class="hui-cell__label">环保制度复核</div><div class="hui-cell__desc">第 24 批 112–118 号</div></div><span class="hui-cell__value">已完成</span><span class="hui-cell__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+          <div class="hui-cell"><span class="hui-cell__icon hui-cell__icon--orange" data-hui-icon="chart" data-hui-size="18"></span><div class="hui-cell__body"><div class="hui-cell__label">模型影子回算</div><div class="hui-cell__desc">只出表，不改代码</div></div><span class="hui-cell__value">进行中</span><span class="hui-cell__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+          <div class="hui-cell"><span class="hui-cell__icon hui-cell__icon--red" data-hui-icon="lock" data-hui-size="18"></span><div class="hui-cell__body"><div class="hui-cell__label">1# 线重训</div></div><span class="hui-cell__value">搁置</span><span class="hui-cell__arrow" data-hui-icon="chevron-right" data-hui-size="15"></span></div>
+        </div>
+      </div>
+
+      <div class="card hui-card">
+        <h4>Progress / Ring / Skeleton / Empty</h4>
+        <div class="stack">
+          <div class="hui-progress"><div class="hui-progress__bar" style="width:72%"></div></div>
+          <div class="hui-progress hui-progress--thin hui-progress--success"><div class="hui-progress__bar" style="width:100%"></div></div>
+          <div class="hui-progress hui-progress--warning"><div class="hui-progress__bar" style="width:46%"></div></div>
+          <div class="hui-progress hui-progress--danger"><div class="hui-progress__bar" style="width:18%"></div></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="hui-ring hui-ring--success" style="--val:78;--size:68px;--thick:6px"><span class="hui-ring__text">78%</span></div>
+          <div class="stack" style="flex:1;min-width:140px">
+            <div class="hui-skeleton hui-skeleton--title"></div>
+            <div class="hui-skeleton hui-skeleton--text"></div>
+            <div class="hui-skeleton hui-skeleton--short"></div>
+          </div>
+          <div class="hui-empty" style="flex:1;min-width:130px;padding:12px"><span class="hui-empty__icon" data-hui-icon="folder"></span><span class="hui-empty__title">暂无数据</span><span class="hui-empty__desc">调整筛选条件再试</span></div>
+        </div>
+      </div>
+
+      <div class="card hui-card full">
+        <h4>Alert 提示条</h4>
+        <div class="stack">
+          <div class="hui-alert"><span class="hui-alert__icon" data-hui-icon="info" data-hui-size="18"></span><div class="hui-alert__content"><div class="hui-alert__title">常规提示</div><div class="hui-alert__desc">遥测数据保留 59 天，导出前请先校验完整性。</div></div><button class="hui-alert__close" type="button" aria-label="关闭">×</button></div>
+          <div class="hui-alert hui-alert--success"><span class="hui-alert__icon" data-hui-icon="check" data-hui-size="18"></span><div class="hui-alert__content">回传成功，文件已生成。</div></div>
+          <div class="hui-alert hui-alert--warning"><span class="hui-alert__icon" data-hui-icon="alert" data-hui-size="18"></span><div class="hui-alert__content">3 项待确认：取样点位置、料仓数量、混合时长。</div></div>
+          <div class="hui-alert hui-alert--danger hui-alert--bordered"><span class="hui-alert__icon" data-hui-icon="alert" data-hui-size="18"></span><div class="hui-alert__content">验收门槛修订涉及生产代码，须书面确认。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 反馈 ================= -->
+  <section class="sec" id="feedback">
+    <div class="sec-head"><h2>反馈</h2><small>Toast / Notification / Dialog / Confirm / ActionSheet / Drawer / Loading / Tooltip</small></div>
+    <div class="grid">
+      <div class="card hui-card">
+        <h4>点击体验</h4>
+        <div class="row">
+          <button class="hui-btn hui-btn--secondary" type="button" onclick="HUI.toast('已保存', {icon:'check'})">轻提示 Toast</button>
+          <button class="hui-btn hui-btn--secondary" type="button" onclick="HUI.notify({type:'success', title:'同步完成', desc:'微信增量已写入 master.db'})">通知 Notification</button>
+          <button class="hui-btn hui-btn--secondary" type="button" onclick="HUI.alert('提示','这是一条对话框').then(function(){})">对话框 Dialog</button>
+          <button class="hui-btn hui-btn--secondary" type="button" onclick="HUI.confirm('确认删除？','删除后不可恢复',{okText:'删除'}).then(function(v){ if(v) HUI.toast('已删除'); })">确认框 Confirm</button>
+          <button class="hui-btn hui-btn--secondary" type="button" onclick="HUI.actionSheet({title:'选择操作', items:[{text:'导出表格'},{text:'分享链接'},{text:'删除',danger:true}]}).then(function(v){ if(v) HUI.toast(v); })">操作表 ActionSheet</button>
+          <button class="hui-btn hui-btn--secondary" type="button" onclick="var l=HUI.loading('正在生成…'); setTimeout(function(){l.close(); HUI.toast('完成')}, 900)">加载 Loading</button>
+          <button class="hui-btn hui-btn--secondary" type="button" data-hui-drawer="#demoDrawer">抽屉 Drawer</button>
+          <span class="hui-tip" data-hui-tip="悬停或聚焦显示" tabindex="0"><button class="hui-btn hui-btn--secondary" type="button">气泡 Tooltip</button></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 沉浸光感 ================= -->
+  <section class="sec" id="light">
+    <div class="sec-head"><h2>沉浸光感</h2><small>Aurora / Glass / Spotlight / Glow / Sheen / Edge Glow</small></div>
+    <p class="sec-desc">四层叠加：极光底在页面背后缓慢呼吸；玻璃面做背景模糊加内高光描边；指针追光跟随光标在卡片上打出一团柔光；外发光、扫光与渐变描边用于按钮与强调卡片。顶部开关可整页切换。</p>
+    <p class="sec-desc" style="margin-top:-8px"><a class="hui-link" href="liquid-glass/index.html">打开「液态玻璃 · 实时背景折射」演示页 →</a>　StyleKit 液体玻璃规范，SVG 位移滤镜把背景真折弯，Chromium 内核可用。<br><a class="hui-link" href="fusion/index.html">打开「融合 · 一层玻璃，三种语言」→</a>　视效 / 动效 / 操作逻辑三层合流：鸿蒙极光与主色 + 实色纸面 + 真折射玻璃控件，含 overLight 自动翻转与降级阶梯。</p>
+    <div class="grid">
+      <div class="hui-card hui-glass hui-glass--strong hui-spot" style="padding:20px;border-radius:22px">
+        <h4>玻璃 + 追光</h4>
+        <p class="hui-text hui-text--secondary">悬停并用鼠标移动，看高光走动。背景是固定的极光层，所以模糊出来的是流动的颜色。</p>
+        <div class="row" style="margin-top:12px"><button class="hui-btn hui-btn--light hui-sheen" type="button"><span data-hui-icon="sparkles" data-hui-size="16"></span>光感按钮</button><button class="hui-btn hui-btn--glass" type="button">玻璃按钮</button></div>
+      </div>
+
+      <div class="hui-card hui-edge-glow hui-spot" style="padding:20px;border-radius:22px;background:var(--hui-glass-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)">
+        <h4>渐变描边 + 追光</h4>
+        <p class="hui-text hui-text--secondary">1px 渐变边用 mask-composite 挖空内部；不支持 mask 时降级为普通边框。</p>
+        <div class="row" style="margin-top:12px">
+          <button class="hui-btn hui-btn--primary hui-glow hui-glow--blue" type="button">蓝光</button>
+          <button class="hui-btn hui-btn--primary hui-glow hui-glow--blue" type="button">云光</button>
+          <button class="hui-btn hui-btn--primary hui-glow hui-glow--green" type="button">青绿</button>
+          <button class="hui-btn hui-btn--primary hui-glow hui-glow--orange" type="button">暖橙</button>
+        </div>
+      </div>
+
+      <div class="hui-card hui-spot" style="padding:20px;border-radius:22px">
+        <h4>光感变量</h4>
+        <p class="hui-text hui-text--secondary" style="margin-bottom:10px">改这几个变量就能换一整套光色：</p>
+        <div class="row">
+          <span class="hui-tag">--hui-light-a #2f7bff</span><span class="hui-tag">--hui-light-b #0a59f7</span><span class="hui-tag">--hui-light-c #6fd3ff</span><span class="hui-tag">--hui-glass-bg</span><span class="hui-tag">--hui-glass-blur 24px</span>
+        </div>
+        <div class="label">把整页切成深色，看玻璃在暗场的样子</div>
+        <button class="hui-btn hui-btn--glass" type="button" onclick="HUI.theme.set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')"><span data-hui-icon="moon" data-hui-size="16"></span>切换深浅色</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    HarmonyUI Pro 1.0 · 零依赖 · 一套代码用于 Web / Windows（Electron）/ Android（Capacitor）<br>
+    文件：harmony-ui.css + harmony-pro.css + harmony-light.css + harmony-ui.js + harmony-ui-pro.js<br>
+    设计 token 依据 HarmonyOS NEXT 设计规范；组件与光感层为本库自写实现。
+  </footer>
+</div>
+
+<div class="hui-drawer-mask"></div>
+<aside class="hui-drawer" id="demoDrawer" aria-hidden="true">
+  <div class="hui-drawer__header">详情<button class="hui-drawer__close" type="button" data-hui-drawer-close aria-label="关闭">×</button></div>
+  <div class="hui-drawer__body">
+    <p class="hui-text hui-text--secondary">抽屉支持右侧与左侧（hui-drawer--left）两种方向，遮罩与抽屉自动联动，Esc 关闭。</p>
+    <div class="hui-divider">底部操作</div>
+    <p class="hui-text hui-text--secondary">这里放表单、详情或二次确认。</p>
+  </div>
+  <div class="hui-drawer__footer"><button class="hui-btn hui-btn--secondary hui-btn--block" type="button" data-hui-drawer-close>取消</button><button class="hui-btn hui-btn--primary hui-btn--block" type="button" data-hui-drawer-close>确定</button></div>
+</aside>
+
+<button class="hui-backtop hui-glass" type="button" aria-label="回到顶部"><span data-hui-icon="arrow-left" data-hui-size="20" style="display:inline-flex;transform:rotate(90deg)"></span></button>
+
+<script src="harmony-ui.js"></script>
+<script src="harmony-ui-pro.js"></script>
+<script>
+  // 主题分段器
+  document.getElementById("themeSeg").addEventListener("hui-change", function (e) { HUI.theme.set(e.detail.value); });
+  // 光感开关
+  var lt = document.getElementById("lightToggle");
+  function syncLight() {
+    var on = document.documentElement.getAttribute("data-hui-light") === "on";
+    lt.innerHTML = '<span data-hui-icon="sparkles" data-hui-size="15"></span>沉浸光感：' + (on ? "开" : "关");
+    HUI.init(lt);
+  }
+  lt.addEventListener("click", function () { HUI.light.toggle(); syncLight(); });
+  syncLight();
+  // 根据当前主题高亮分段
+  (function () {
+    var m = HUI.theme.get();
+    document.querySelectorAll("#themeSeg .hui-segment__item").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-value") === m); });
+  })();
+  // 演示：按钮 loading 态
+  document.querySelectorAll("[data-demo-loading]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.busy) return; btn.dataset.busy = "1";
+      var html = btn.innerHTML; btn.innerHTML = '<span class="hui-btn__spinner"></span>处理中'; btn.disabled = true;
+      setTimeout(function () { btn.innerHTML = html; btn.disabled = false; delete btn.dataset.busy; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>

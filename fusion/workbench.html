@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>专注工作台 · Function-first Workbench</title>
+<link rel="stylesheet" href="fusion.css">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="workbench.css">
+</head>
+<body class="dk wk">
+<div class="desk" id="desk">
+
+  <!-- 视效 · 环境层（同桌面端） -->
+  <div class="scene" aria-hidden="true">
+    <span class="scene__blob b1"></span>
+    <span class="scene__blob b2"></span>
+    <span class="scene__blob b3"></span>
+    <span class="scene__blob b4"></span>
+    <span class="scene__horizon"></span>
+    <span class="scene__grid"></span>
+    <span class="scene__ghost">DEEP WORK</span>
+    <span class="scene__line"></span>
+  </div>
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="d-top">
+    <a class="d-brand" href="desktop.html" aria-label="返回电脑端样板">
+      <span class="d-mark" aria-hidden="true"><i></i></span>
+      <span><b>FOCUS</b><small>专注工作台 · WORKBENCH</small></span>
+    </a>
+
+    <label class="glass cmd" id="cmd" data-lg-band="16" data-lg-strength="0.85">
+      <svg width="18" height="18" viewBox="0 0 17 17" fill="none" aria-hidden="true"><circle cx="7.2" cy="7.2" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="search" id="cmdInput" placeholder="搜索任务，回车开始第一项…" aria-label="搜索任务，回车开始第一项" autocomplete="off">
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </label>
+
+    <div class="d-right">
+      <div class="glass wk-status" id="statusPill" data-state="idle" data-lg-band="14">
+        <i aria-hidden="true"></i><span id="statusText">待机 · 25:00</span>
+      </div>
+      <div class="glass user" data-lg-band="14">
+        <span class="user__av" aria-hidden="true">林</span>
+        <span>林 · 专注中</span>
+        <i class="user__dot" aria-hidden="true"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="d-body">
+
+    <!-- 操作层：玻璃竖向导航（切视图） -->
+    <nav class="glass rail" id="rail" role="tablist" aria-label="主导航" aria-orientation="vertical" data-lg-band="16">
+      <span class="rail__pill" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" aria-current="page" data-view="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <span>今日</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="focus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.2v3.8l2.6 1.6M9.5 2.8h5M12 2.8v2.7"/></svg>
+        <span>专注</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M11 20V6M17 20v-10"/><path d="M2.8 20h18.4"/></svg>
+        <span>数据</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.7-3.4 4.1-5 7.2-5s5.5 1.6 7.2 5"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <main class="d-main" id="dMain">
+
+      <!-- ================= 视图一：今日 ================= -->
+      <section class="wk-view" data-view="today">
+        <div class="d-hero">
+          <p class="d-hero__date">12月22日 · 周二 · 冬至</p>
+          <h1>下午好，林</h1>
+          <p>屏幕之外，还有一整个下午。</p>
+        </div>
+
+        <div class="wk-grid">
+          <!-- 内容层实色 · 计时器 -->
+          <section class="panel panel--timer" aria-label="专注计时">
+            <div class="p-head">
+              <span class="p-label">专注计时</span>
+              <span class="glass chip wk-state" data-state-chip data-state="idle" data-lg-band="9" data-lg-autotone data-liquid-tone="light">
+                <i aria-hidden="true"></i><span data-state-text>待开始</span>
+              </span>
+            </div>
+            <div class="timer">
+              <span class="timer__num" data-tm="display" role="timer" aria-live="off">25:00</span>
+              <span class="timer__task" data-tm="task">写周报 · 汇总本周专注数据</span>
+            </div>
+            <div class="progress wk-timer-bar" id="timerBar" role="progressbar" aria-label="本次专注进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span data-tm="bar"></span>
+            </div>
+            <div class="wk-timer-row">
+              <label class="wk-select-wrap">
+                <span class="sr-only">本次专注的任务</span>
+                <select class="wk-select" id="tmTask" aria-label="本次专注的任务"></select>
+              </label>
+              <div class="d-actions wk-actions">
+                <button class="btn-primary" data-act="toggle" type="button" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
+                  <span data-tm="label">开始专注</span>
+                </button>
+                <button class="btn-ghost" data-act="end" type="button" disabled>结束并记录</button>
+              </div>
+            </div>
+            <div class="p-mini">
+              <div><b id="miniTotal">2:40</b><span>今日已专注</span></div>
+              <div><b id="miniCount">4</b><span>完成番茄</span></div>
+              <div><b id="miniGoal">67%</b><span>每日目标 <i id="miniGoalText" style="font-style:normal;font-weight:600">4:00</i></span></div>
+            </div>
+          </section>
+
+          <div class="wk-col">
+            <!-- 今日记录 -->
+            <section class="panel" aria-label="今日记录">
+              <div class="p-head">
+                <span class="p-label">今日记录</span>
+                <span class="p-note" data-log-note>4 次 · 2:40</span>
+              </div>
+              <ul class="wk-log" data-log></ul>
+            </section>
+
+            <!-- 今日清单 -->
+            <section class="panel panel--tasks" id="cardTasks" aria-label="今日清单">
+              <div class="p-head">
+                <span class="p-label">今日清单</span>
+                <span class="p-note" id="taskNote">3 项 · 右键管理</span>
+              </div>
+              <form class="wk-add" id="addForm" autocomplete="off">
+                <input id="addInput" maxlength="40" placeholder="添加任务，回车确认" aria-label="添加任务">
+                <button class="wk-add__btn" type="submit" aria-label="添加任务">＋</button>
+              </form>
+              <ul class="tasks" id="tasks" aria-label="今日任务"></ul>
+            </section>
+          </div>
+        </div>
+
+        <p class="d-foot">
+          <a href="desktop.html">← 电脑端样板</a>
+          <a href="components.html">组件库 →</a>
+          <span>计时真实走秒　<kbd>Ctrl</kbd>+<kbd>K</kbd> 搜索并回车开始　任务右键 / <kbd>Shift</kbd>+<kbd>F10</kbd> 出菜单　<kbd>Esc</kbd> 关菜单</span>
+        </p>
+      </section>
+
+      <!-- ================= 视图二：专注 ================= -->
+      <section class="wk-view" data-view="focus" hidden>
+        <div class="d-hero">
+          <p class="d-hero__date">专注模式</p>
+          <h1>只做这一件事</h1>
+          <p>选好任务和时长，把别的都放下。</p>
+        </div>
+        <div class="wk-grid wk-grid--focus">
+          <section class="panel panel--focus" aria-label="专注会话">
+            <div class="p-head">
+              <span class="p-label">专注会话</span>
+              <span class="glass chip wk-state" data-state-chip data-state="idle" data-lg-band="9" data-lg-autotone data-liquid-tone="light">
+                <i aria-hidden="true"></i><span data-state-text>待开始</span>
+              </span>
+            </div>
+            <div class="timer">
+              <span class="timer__num" data-tm="display" role="timer" aria-live="off">25:00</span>
+              <span class="timer__task" data-tm="task">写周报 · 汇总本周专注数据</span>
+            </div>
+            <div class="progress wk-timer-bar" aria-hidden="true"><span data-tm="bar"></span></div>
+            <div class="wk-focus-tools">
+              <span class="lbl">时长</span>
+              <div class="wk-seg" role="group" aria-label="专注时长">
+                <button type="button" data-dur="25" aria-pressed="true">25 分钟</button>
+                <button type="button" data-dur="45" aria-pressed="false">45 分钟</button>
+                <button type="button" data-dur="60" aria-pressed="false">60 分钟</button>
+              </div>
+              <div class="d-actions">
+                <button class="btn-primary" data-act="toggle" type="button" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.4 0-1.8l-10-6.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
+                  <span data-tm="label">开始专注</span>
+                </button>
+                <button class="btn-ghost" data-act="end" type="button" disabled>结束并记录</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="wk-col">
+            <section class="panel" aria-label="本次目标">
+              <div class="p-head">
+                <span class="p-label">今日目标</span>
+                <span class="p-note" id="focusGoalNote">目标 4:00</span>
+              </div>
+              <div class="wk-big-goal">
+                <b id="focusProgress">67%</b>
+                <span>已完成 · 还差 <i id="focusLeft">1:20</i></span>
+              </div>
+              <ul class="wk-tips">
+                <li><b>一次只做一件事</b>　从清单里选一项，计时期间下拉框锁定。</li>
+                <li><b>结束即记录</b>　提前收工点「结束并记录」，不足 1 分钟按 1 分钟计。</li>
+                <li><b>目标会变色</b>　达成 100% 后首页进度环与数字同步更新。</li>
+              </ul>
+            </section>
+            <section class="panel" aria-label="今日记录">
+              <div class="p-head">
+                <span class="p-label">今日记录</span>
+                <span class="p-note" data-log-note>4 次 · 2:40</span>
+              </div>
+              <ul class="wk-log" data-log></ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 视图三：数据 ================= -->
+      <section class="wk-view" data-view="data" hidden>
+        <div class="d-hero">
+          <p class="d-hero__date">数据 · 本周</p>
+          <h1>一周的专注，一眼看清</h1>
+          <p>由今日记录实时汇总 —— 新增一次专注，这里立刻变化。</p>
+        </div>
+        <div class="wk-stats">
+          <section class="panel wk-stat">
+            <span class="wk-stat__l">本周总时长</span>
+            <div><b id="stWeek">15.5h</b><em id="stDelta">↑ 12% 较上周</em></div>
+            <small>周一至今日累计</small>
+          </section>
+          <section class="panel wk-stat">
+            <span class="wk-stat__l">日均专注</span>
+            <div><b id="stAvg">2.2h</b></div>
+            <small>按 7 天计</small>
+          </section>
+          <section class="panel wk-stat">
+            <span class="wk-stat__l">最长单次</span>
+            <div><b id="stMax">50 分钟</b></div>
+            <small>来自今日记录</small>
+          </section>
+        </div>
+        <section class="panel panel--chart" aria-label="本周柱状图" style="margin-top:18px">
+          <div class="p-head">
+            <span class="p-label">本周专注 · 小时</span>
+            <span class="p-note">12/16 – 12/22 · 今日为蓝色</span>
+          </div>
+          <div class="wk-chart-wrap" id="dataChart"></div>
+        </section>
+      </section>
+
+      <!-- ================= 视图四：我的 ================= -->
+      <section class="wk-view" data-view="profile" hidden>
+        <div class="d-hero">
+          <p class="d-hero__date">我的 · 设置</p>
+          <h1>按自己的节奏来</h1>
+          <p>设置即时生效，并同步到计时器、首页进度与数据页。</p>
+        </div>
+        <div class="wk-grid">
+          <section class="panel" aria-label="偏好设置">
+            <div class="p-head"><span class="p-label">专注偏好</span></div>
+            <div class="set-row">
+              <div class="set-row__t"><b>每日专注目标</b><span>影响首页进度与达成率，步进 15 分钟（60 – 540）</span></div>
+              <div class="wk-stepper" role="group" aria-label="每日专注目标">
+                <button type="button" id="goalMinus" aria-label="减少 15 分钟">−</button>
+                <b id="goalVal" aria-live="polite">4 小时 0 分</b>
+                <button type="button" id="goalPlus" aria-label="增加 15 分钟">＋</button>
+              </div>
+            </div>
+            <div class="set-row">
+              <div class="set-row__t"><b>默认专注时长</b><span>计时进行中不可更改；回到待机后生效</span></div>
+              <div class="wk-seg" role="group" aria-label="默认专注时长">
+                <button type="button" data-dur="25" aria-pressed="true">25 分钟</button>
+                <button type="button" data-dur="45" aria-pressed="false">45 分钟</button>
+                <button type="button" data-dur="60" aria-pressed="false">60 分钟</button>
+              </div>
+            </div>
+          </section>
+          <section class="panel" aria-label="说明">
+            <div class="p-head"><span class="p-label">关于这一页</span></div>
+            <ul class="wk-about">
+              <li><b>状态都在内存里</b>：计时、记录、任务、目标刷新即重置，方便反复试。</li>
+              <li><b>计时真实走秒</b>：暂停后剩余时间冻结，继续接着走；「结束并记录」不足 1 分钟按 1 分钟计。</li>
+              <li><b>键盘可达</b>：<code>Ctrl/⌘ + K</code> 搜索，<code>Enter</code> 开始第一项匹配任务，<code>Shift+F10</code> 或右键出菜单，<code>↑↓</code> 走侧栏。</li>
+              <li><b>材质规则不变</b>：内容与数字全是实色纸面；玻璃只出现在命令条、侧栏、状态 chip、菜单与 Toast，压在纸面上的浮层自动转浅色。</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 操作层：任务右键菜单（压在纸面上自动 overLight） -->
+  <div class="ctx glass" id="ctx" role="menu" aria-label="任务操作" tabindex="-1" data-lg-band="12" data-lg-autotone data-liquid-tone="dark">
+    <button class="ctx__item ctx__item--accent" type="button" role="menuitem" data-act="start"><span>开始这项专注</span><em>↵</em></button>
+    <button class="ctx__item" type="button" role="menuitem" data-act="pin"><span>标为今日重点</span><em>P</em></button>
+    <button class="ctx__item" type="button" role="menuitem" data-act="copy"><span>复制任务名</span><em>⌘C</em></button>
+    <div class="ctx__sep" role="separator"></div>
+    <button class="ctx__item" type="button" role="menuitem" data-act="move"><span>移到明天</span><em>⌘→</em></button>
+    <button class="ctx__item ctx__item--danger" type="button" role="menuitem" data-act="remove"><span>删除任务</span><em>⌫</em></button>
+  </div>
+
+  <!-- 操作层：回执 Toast -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite" data-lg-band="12" data-lg-autotone data-liquid-tone="dark">
+    <span class="toast__ok" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.4 6.3l2.4 2.4 4.8-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span id="toastText">已记录</span>
+  </div>
+</div>
+
+<script src="liquid-glass-optics.js"></script>
+<script>/* 玻璃脚本若没加载到，兜一层空壳：组件照样可点、可键盘，只是没有折射 */
+window.LiquidGlass || (window.LiquidGlass = { supported: false, attach: function () { return { refresh: function () {} }; }, instance: function () { return { refresh: function () {} }; }, update: function () {}, destroy: function () {}, mountAll: function () { return []; } });</script>
+<script src="workbench.js"></script>
+</body>
+</html>
